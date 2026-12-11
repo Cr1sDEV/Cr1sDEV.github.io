@@ -21,7 +21,7 @@ window.PORTFOLIO_CONFIG = {
   location: "Chile",
 
   // Opcional: agrega tu correo de contacto si deseas mostrar un botón de Email directo.
-  email: "",
+  email: "cristobalandres.sotovalenzuela@gmail.com",
   phone: "+56 9 4129 8173",
 
   getGithubProfileUrl() {

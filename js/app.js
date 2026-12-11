@@ -64,9 +64,21 @@
     }
 
     const emailBtn = document.getElementById("contact-email-btn");
-    if (emailBtn && cfg.email) {
-      emailBtn.href = `mailto:${cfg.email}`;
-      emailBtn.classList.remove("is-hidden");
+    const emailWrap = document.getElementById("contact-email-wrap");
+    const emailLink = document.getElementById("contact-email-link");
+    if (cfg.email) {
+      if (emailBtn) {
+        emailBtn.href = `mailto:${cfg.email}`;
+        emailBtn.classList.remove("is-hidden");
+      }
+      if (emailLink) {
+        emailLink.href = `mailto:${cfg.email}`;
+        emailLink.textContent = cfg.email;
+      }
+      emailWrap?.classList.remove("is-hidden");
+    } else {
+      emailBtn?.classList.add("is-hidden");
+      emailWrap?.classList.add("is-hidden");
     }
 
     const phoneWrap = document.getElementById("contact-phone-wrap");
