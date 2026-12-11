@@ -68,6 +68,26 @@
       emailBtn.href = `mailto:${cfg.email}`;
       emailBtn.classList.remove("is-hidden");
     }
+
+    const phoneWrap = document.getElementById("contact-phone-wrap");
+    const phoneLink = document.getElementById("contact-phone-link");
+    const whatsappBtn = document.getElementById("contact-whatsapp-btn");
+    if (cfg.phone && cfg.getPhoneHref()) {
+      if (phoneLink) {
+        phoneLink.href = cfg.getPhoneHref();
+        phoneLink.textContent = cfg.phone;
+      }
+      if (phoneWrap) {
+        phoneWrap.classList.remove("is-hidden");
+      }
+      if (whatsappBtn && cfg.getWhatsAppUrl()) {
+        whatsappBtn.href = cfg.getWhatsAppUrl();
+        whatsappBtn.classList.remove("is-hidden");
+      }
+    } else {
+      phoneWrap?.classList.add("is-hidden");
+      whatsappBtn?.classList.add("is-hidden");
+    }
   }
 
   /* ========================================================================

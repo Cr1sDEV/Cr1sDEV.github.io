@@ -984,6 +984,19 @@ code {
   color: var(--ink-muted);
 }
 
+.contact-phone-link {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--hairline-strong);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.contact-phone-link:hover {
+  color: var(--cobalt);
+  border-bottom-color: var(--cobalt);
+}
+
 .contact-actions {
   display: flex;
   flex-wrap: wrap;

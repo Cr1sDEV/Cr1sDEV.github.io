@@ -22,6 +22,7 @@ window.PORTFOLIO_CONFIG = {
 
   // Opcional: agrega tu correo de contacto si deseas mostrar un botón de Email directo.
   email: "",
+  phone: "+56 9 4129 8173",
 
   getGithubProfileUrl() {
     return `https://github.com/${this.githubUsername}`;
@@ -33,5 +34,19 @@ window.PORTFOLIO_CONFIG = {
 
   getPagesUrl(repoName) {
     return `https://${this.githubUsername.toLowerCase()}.github.io/${repoName}/`;
+  },
+
+  getPhoneDigits() {
+    return (this.phone || "").replace(/\D+/g, "");
+  },
+
+  getPhoneHref() {
+    const digits = this.getPhoneDigits();
+    return digits ? `tel:+${digits}` : "";
+  },
+
+  getWhatsAppUrl() {
+    const digits = this.getPhoneDigits();
+    return digits ? `https://wa.me/${digits}` : "";
   },
 };

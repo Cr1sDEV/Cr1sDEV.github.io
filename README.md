@@ -15,6 +15,7 @@ Edita [`js/config.js`](js/config.js) para ajustar en un solo lugar:
 
 - `playStoreUrl`: pega el enlace público de **PlanifIA** en Google Play Store cuando quieras mostrar el botón directo.
 - `email`: agrega tu correo de contacto si deseas mostrar un botón de Email directo.
+- `phone`: teléfono de contacto y enlace directo a WhatsApp en la sección de contacto y el CV imprimible.
 - `githubUsername`: centraliza la cuenta de GitHub usada en todos los enlaces.
 
 ## Vista previa local

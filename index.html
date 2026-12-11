@@ -378,7 +378,17 @@
             />
             <div>
               <strong class="contact-name" data-bind="name">Cristóbal Soto</strong>
-              <span class="contact-meta" data-bind="handleTag">@Cr1sDEV</span>
+              <span class="contact-meta">
+                <span data-bind="handleTag">@Cr1sDEV</span>
+                <span id="contact-phone-wrap">
+                  ·
+                  <a
+                    href="tel:+56941298173"
+                    class="contact-phone-link"
+                    id="contact-phone-link"
+                  >+56 9 4129 8173</a>
+                </span>
+              </span>
             </div>
           </div>
 
@@ -396,6 +406,16 @@
             <button type="button" class="btn-editorial btn-editorial-outline" id="copy-github-btn">
               Copiar enlace de GitHub
             </button>
+
+            <a
+              href="https://wa.me/56941298173"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial btn-editorial-link"
+              id="contact-whatsapp-btn"
+            >
+              WhatsApp
+            </a>
 
             <a href="#" class="btn-editorial btn-editorial-link is-hidden" id="contact-email-btn">
               Enviar correo
