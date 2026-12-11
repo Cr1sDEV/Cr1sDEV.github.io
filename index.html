@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristóbal Soto (@Cr1sDEV) — Producto, IA y Full-Stack</title>
+  <meta
+    name="description"
+    content="Portafolio y currículum de Cristóbal Soto (@Cr1sDEV): desarrollo Full-Stack, IA aplicada, aplicaciones Android (PlanifIA en Google Play) e IoT."
+  />
+
+  <!-- Favicon tipográfico mínimo -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111318'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%231D4ED8'/%3E%3Ctext x='12' y='44' font-family='sans-serif' font-weight='700' font-size='26' fill='%23F4F2EE'%3ECS%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Bricolage Grotesque + Instrument Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <!-- Barra de navegación obsidiana -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio — Cristóbal Soto">
+        <span class="brand-monogram" aria-hidden="true">CS</span>
+        <span class="brand-identity">
+          <span class="brand-name" data-bind="name">Cristóbal Soto</span>
+          <span class="brand-handle" data-bind="handleTag">@Cr1sDEV</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="#planifia" class="nav-link">PlanifIA</a>
+        <a href="#proyectos" class="nav-link">Proyectos</a>
+        <a href="#cv" class="nav-link">Perfil y CV</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://github.com/Cr1sDEV"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-github-link"
+          data-bind-href="githubProfile"
+        >
+          GitHub
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- PORTADA DUAL INTERACTIVA (SPLIT-PORTRAIT) -->
+    <section class="hero" id="inicio">
+      <div class="container hero-shell">
+        <p class="hero-intro-line">
+          <span data-bind="name">Cristóbal Soto</span> (<span data-bind="handleTag">@Cr1sDEV</span>) — Ingeniería Full-Stack, IA aplicada y sistemas conectados desde Chile.
+        </p>
+
+        <div class="split-stage" id="split-stage" data-active-facet="balanced">
+          <!-- Faceta izquierda: Producto & IA -->
+          <div class="facet facet-left" id="facet-left">
+            <h1 class="facet-title facet-title-product">producto &amp; IA</h1>
+            <p class="facet-desc">
+              Diseño de apps multiplataforma e IA aplicada, desde PlanifIA en Google Play hasta flujos con Ollama.
+            </p>
+          </div>
+
+          <!-- Centro: Retrato dual pixel-aligned sin borde ni marco -->
+          <div class="portrait-viewport" id="portrait-viewport">
+            <!-- Fragmentos sutiles de código real detrás de la mitad ingeniería -->
+            <div class="hero-code-backdrop" aria-hidden="true">
+              <span>FastAPI</span>
+              <span>Supabase</span>
+              <span>ESP32</span>
+              <span>async def plan():</span>
+              <span>Ollama // Qwen 3.8</span>
+              <span>LoRa.begin()</span>
+            </div>
+
+            <div class="portrait-stack" id="portrait-stack">
+              <img
+                src="assets/portrait/cristobal-coder.png"
+                alt="Retrato profesional de Cristóbal Soto en faceta de ingeniería Full-Stack"
+                class="portrait-img portrait-coder"
+                loading="eager"
+                decoding="async"
+              />
+              <img
+                src="assets/portrait/cristobal-creator.png"
+                alt="Ilustración editorial de Cristóbal Soto en faceta de producto e inteligencia artificial"
+                class="portrait-img portrait-creator"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <!-- Faceta derecha: Full-Stack -->
+          <div class="facet facet-right" id="facet-right">
+            <h2 class="facet-title facet-title-code">&lt;full-stack&gt;</h2>
+            <p class="facet-desc">
+              Desarrollo limpio y escalable en Python, JavaScript, FastAPI, MySQL, Firebase e IoT.
+            </p>
+          </div>
+        </div>
+
+        <!-- Controles táctiles móviles para explorar la división -->
+        <div class="mobile-split-controls no-print" role="group" aria-label="Explorar facetas del retrato">
+          <button type="button" class="split-toggle-btn" data-split-target="86">Producto &amp; IA</button>
+          <button type="button" class="split-toggle-btn is-active" data-split-target="50">50 / 50</button>
+          <button type="button" class="split-toggle-btn" data-split-target="14">&lt;Full-Stack&gt;</button>
+        </div>
+
+        <div class="hero-footer-bar">
+          <div class="hero-actions">
+            <a href="#planifia" class="btn-editorial btn-editorial-primary">
+              Conocer PlanifIA
+            </a>
+            <a href="#proyectos" class="btn-editorial btn-editorial-link">
+              Explorar proyectos
+            </a>
+            <a
+              href="https://github.com/Cr1sDEV"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial btn-editorial-link"
+              data-bind-href="githubProfile"
+            >
+              Perfil en GitHub
+            </a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt>Repositorios</dt>
+              <dd id="repo-count-stat">17</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Play Store</dt>
+              <dd>PlanifIA v2.3.6</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Arquitectura IA</dt>
+              <dd>Ollama local y nube</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTO ESTRELLA: PLANIFIA COMO PLIEGO EDITORIAL ABIERTO -->
+    <section class="section section-planifia" id="planifia">
+      <div class="container planifia-spread">
+        <div class="planifia-intro">
+          <p class="section-label">Proyecto principal — Android, Web y Escritorio</p>
+          <h2 class="section-heading">PlanifIA: metas personales convertidas en pasos diarios</h2>
+          <p class="planifia-summary">
+            Publicada para Android en Google Play Store (<code>v2.3.6</code>, <code>versionCode 20306</code>) y disponible también en Web y Escritorio, PlanifIA unifica planificación de hábitos y acompañamiento inteligente con <strong>Lumi</strong>.
+          </p>
+          <p class="planifia-body">
+            El proyecto comenzó como <strong>PlanifIA Estudio</strong> —un organizador académico en Python, FastAPI y MySQL con inferencia privada en GPU mediante Ollama— y evolucionó hacia <strong>PlanifIA Seller</strong>: una experiencia multiplataforma sobre Vite, Supabase e IA híbrida.
+          </p>
+
+          <div class="planifia-actions">
+            <a
+              href="https://github.com/Cr1sDEV/PlanifIA_Seller"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial btn-editorial-primary"
+              data-bind-repo="PlanifIA_Seller"
+            >
+              Ver repositorio PlanifIA App
+            </a>
+            <a
+              href="https://github.com/Cr1sDEV/PlanifIA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial btn-editorial-link"
+              data-bind-repo="PlanifIA"
+            >
+              Ver PlanifIA Estudio (FastAPI)
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial btn-editorial-link is-hidden"
+              id="playstore-link-btn"
+            >
+              Abrir en Google Play
+            </a>
+          </div>
+        </div>
+
+        <div class="planifia-architecture">
+          <div class="arch-stream" role="region" aria-label="Arquitectura de PlanifIA">
+            <div class="arch-layer">
+              <div class="arch-layer-head">
+                <h3>Superficie multiplataforma</h3>
+                <span class="arch-tag">Android v2.3.6, Web y Escritorio</span>
+              </div>
+              <p>
+                Interfaz única construida con JavaScript y Vite para mantener continuidad visual y funcional entre Google Play Store, navegador web y escritorio.
+              </p>
+            </div>
+
+            <div class="arch-layer">
+              <div class="arch-layer-head">
+                <h3>Lumi y sincronización en tiempo real</h3>
+                <span class="arch-tag">Supabase Auth y Edge Functions</span>
+              </div>
+              <p>
+                Autenticación con Google y correo, seguimiento de rachas y hábitos, colas asíncronas de tareas y conversación contextual junto al asistente Lumi.
+              </p>
+            </div>
+
+            <div class="arch-layer">
+              <div class="arch-layer-head">
+                <h3>Motor de IA híbrida</h3>
+                <span class="arch-tag">Ollama local + GPT-6 Luna</span>
+              </div>
+              <p>
+                Prioriza inferencia privada en local con Ollama (Qwen 3.8 27B en la edición Estudio) y conmuta automáticamente hacia GPT-6 Luna en la nube cuando hace falta respaldo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÍNDICE TIPOGRÁFICO ABIERTO DE PROYECTOS -->
+    <section class="section section-projects" id="proyectos">
+      <div class="container">
+        <div class="projects-header">
+          <div>
+            <p class="section-label">Archivo de ingeniería</p>
+            <h2 class="section-heading">Proyectos seleccionados</h2>
+          </div>
+          <p class="projects-intro-note">
+            Haz clic en cualquier fila para desplegar su arquitectura completa, decisiones técnicas y enlaces al código fuente.
+          </p>
+        </div>
+
+        <div class="projects-controls no-print">
+          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por área">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">
+              Todos
+            </button>
+            <button type="button" class="filter-tab" data-filter="ia" role="tab" aria-selected="false">
+              IA y Skills
+            </button>
+            <button type="button" class="filter-tab" data-filter="web" role="tab" aria-selected="false">
+              Web y Móvil
+            </button>
+            <button type="button" class="filter-tab" data-filter="iot" role="tab" aria-selected="false">
+              IoT y Hardware
+            </button>
+            <button type="button" class="filter-tab" data-filter="escritorio" role="tab" aria-selected="false">
+              Escritorio y APIs
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <label class="visually-hidden" for="project-search">Buscar proyecto o tecnología</label>
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Buscar por tecnología o nombre"
+              autocomplete="off"
+            />
+            <span class="projects-count" id="projects-count" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="project-index" id="projects-grid"></div>
+
+        <div class="empty-state is-hidden" id="projects-empty">
+          <p>Ningún proyecto coincide con ese filtro. Puedes limpiar la búsqueda para volver al catálogo completo.</p>
+          <button type="button" class="btn-editorial btn-editorial-link" id="reset-filters-btn">
+            Restablecer filtros
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFIL TÉCNICO Y CURRÍCULUM ABIERTO -->
+    <section class="section section-cv" id="cv">
+      <div class="container">
+        <div class="cv-header">
+          <div>
+            <p class="section-label">Currículum técnico</p>
+            <h2 class="section-heading">Capacidades y pila tecnológica</h2>
+          </div>
+          <button type="button" class="btn-editorial btn-editorial-outline no-print" id="print-cv-btn">
+            Imprimir CV
+          </button>
+        </div>
+
+        <div class="cv-columns">
+          <article class="cv-column">
+            <h3>Inteligencia artificial y automatización</h3>
+            <p>
+              Integración de modelos locales con Ollama (Qwen 3.8), arquitecturas híbridas con respaldo en la nube, colas asíncronas y authoring de skills para agentes de código y Remotion.
+            </p>
+            <p class="cv-stack">Ollama, LLMs locales, Prompt Engineering, Remotion</p>
+          </article>
+
+          <article class="cv-column">
+            <h3>Web y aplicaciones multiplataforma</h3>
+            <p>
+              Interfaces en HTML5, CSS3, JavaScript y Vite; empaquetado Android listo para Google Play Store; y aplicaciones serverless sobre GitHub Pages y Firebase.
+            </p>
+            <p class="cv-stack">JavaScript, Vite, Android, Supabase, Firebase</p>
+          </article>
+
+          <article class="cv-column">
+            <h3>Backend, APIs y escritorio</h3>
+            <p>
+              Servicios REST en Python con FastAPI, modelado relacional en MySQL y MariaDB, aplicaciones de escritorio en Flet y validación con pruebas unitarias unittest.
+            </p>
+            <p class="cv-stack">Python, FastAPI, MySQL, Flet, Docker</p>
+          </article>
+
+          <article class="cv-column">
+            <h3>IoT, redes y sistemas distribuidos</h3>
+            <p>
+              Telemetría ambiental desde sensores físicos con Arduino y ESP32 por enlaces Heltec LoRa hacia APIs autenticadas, además de diseño cloud de alta disponibilidad.
+            </p>
+            <p class="cv-stack">C++, Arduino, ESP32, LoRa, Arquitectura Cloud</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE EDITORIAL Y CONTACTO -->
+    <section class="section section-contact" id="contacto">
+      <div class="container contact-spread">
+        <div class="contact-main">
+          <p class="section-label">Contacto directo</p>
+          <h2 class="section-heading">Hablemos de software, IA o hardware</h2>
+          <p class="contact-copy">
+            Todo el código de estos proyectos está publicado y documentado en GitHub. Si buscas colaborar en un producto móvil, web, de IA aplicada o IoT, escríbeme o revisa los repositorios de <strong data-bind="name">Cristóbal Soto</strong>.
+          </p>
+
+          <div class="contact-identity">
+            <img
+              src="https://avatars.githubusercontent.com/u/284334171?v=4"
+              alt="Avatar de Cristóbal Soto en GitHub"
+              class="contact-avatar"
+              id="profile-avatar"
+              loading="lazy"
+            />
+            <div>
+              <strong class="contact-name" data-bind="name">Cristóbal Soto</strong>
+              <span class="contact-meta" data-bind="handleTag">@Cr1sDEV</span>
+            </div>
+          </div>
+
+          <div class="contact-actions no-print">
+            <a
+              href="https://github.com/Cr1sDEV"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial btn-editorial-primary"
+              data-bind-href="githubProfile"
+            >
+              <span>GitHub (@Cr1sDEV)</span>
+            </a>
+
+            <button type="button" class="btn-editorial btn-editorial-outline" id="copy-github-btn">
+              Copiar enlace de GitHub
+            </button>
+
+            <a href="#" class="btn-editorial btn-editorial-link is-hidden" id="contact-email-btn">
+              Enviar correo
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-portrait-wrap">
+          <img
+            src="assets/portrait/cristobal-coder.png"
+            alt="Retrato formal de Cristóbal Soto"
+            class="contact-portrait-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <span data-bind="name">Cristóbal Soto</span> (<span data-bind="handleTag">@Cr1sDEV</span>) — Portafolio y currículum en web estática.
+      </p>
+      <a href="#inicio" class="footer-top-link no-print">Volver arriba</a>
+    </div>
+  </footer>
+
+  <!-- Notificación sutil al copiar enlace -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
