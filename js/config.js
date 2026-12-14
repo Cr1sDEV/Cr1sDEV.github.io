@@ -13,10 +13,7 @@ window.PORTFOLIO_CONFIG = {
   githubUsername: "Cr1sDEV",
   avatarUrl: "https://avatars.githubusercontent.com/u/284334171?v=4",
 
-  // Pega aquí el enlace público de PlanifIA en Google Play Store cuando lo tengas a mano.
-  // Si queda vacío, la web mostrará una insignia elegante de "Publicado en Google Play"
-  // y los botones directos a los repositorios de PlanifIA.
-  playStoreUrl: "",
+  playStoreUrl: "https://play.google.com/store/apps/details?id=cl.planifia.app&hl=es_US",
 
   location: "Chile",
 

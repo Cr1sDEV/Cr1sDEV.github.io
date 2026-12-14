@@ -26,6 +26,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "PlanifIA_Seller",
     repo: "PlanifIA_Seller",
+    demoUrl: "https://planifia.cl/",
     title: "PlanifIA — App Multiplataforma (Play Store)",
     subtitle: "Tus metas, un plan claro y un paso a la vez.",
     badge: "Proyecto principal, Play Store",

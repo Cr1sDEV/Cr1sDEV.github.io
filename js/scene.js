@@ -1,5 +1,5 @@
 // Las unidades coinciden con la composición de 620 × 520 de la portada.
-import * as T from "./vendor/three.min.js";
+import * as T from "./vendor/three.min.js?v=2";
 
 function studio() {
   const map = document.createElement("canvas");
@@ -81,19 +81,24 @@ export function createScene(canvas) {
   const bead = add(scene, new T.Mesh(new T.SphereGeometry(11, 32, 24), blue), -266, 9);
   const orange = add(scene, new T.Mesh(new T.SphereGeometry(13, 32, 24), material("#ff9831")), 227, -137);
 
-  return function draw(x, y) {
-    const scale = Math.min(2, Math.max(1.5, window.devicePixelRatio) * canvas.clientWidth / 620);
+  return function draw(x, y, t) {
+    const scale = Math.min(1.6, Math.max(1.2, window.devicePixelRatio) * canvas.clientWidth / 620);
     const width = Math.round(scale * 620);
     if (canvas.width !== width) renderer.setSize(width, Math.round(scale * 520), false);
-    key.rotation.set(0.23 + y * 0.3, 0.42 + x * 0.48, 0.28 - y * 0.12);
-    layers.rotation.set(-0.98 + y * 0.24, -0.12 + x * 0.24, 0.68 + x * 0.4);
-    knot.rotation.set(-0.22 + y * 0.7, 0.48 + x * 0.8, 0.45 + x * 0.6);
-    key.position.set(-201 + 13 * x, 116 - 10 * y, 0);
-    layers.position.set(-212 - x * 18, -94 + y * 12, 0);
-    knot.position.set(218 + x * 12, 12 - 18 * y, 0);
-    pearl.position.set(146 - x * 16, 178 + y * 15, 0);
-    bead.position.set(-266 + x * 8, 9 - y * 18, 0);
-    orange.position.set(227 - x * 20, -137 + y * 24, 0);
+    const { sin, cos } = Math;
+    key.rotation.set(0.23 + y * 0.3 + 0.14 * sin(t), 0.42 + x * 0.42 + 0.25 * sin(t * 0.8), 0.28 - y * 0.12);
+    layers.rotation.set(-0.98 + y * 0.24, -0.12 + x * 0.24, 0.68 + x * 0.4 + 0.32 * sin(t));
+    layers.children.forEach((layer, i) => {
+      layer.position.z = (i - 1) * (29 - 6 * cos(t * 1.8));
+      layer.rotation.z = (i - 1) * 0.18 * sin(t * 1.8);
+    });
+    knot.rotation.set(-0.22 + y * 0.7 + 0.35 * sin(t), 0.48 + x * 0.8 + 0.38 * sin(0.6 * t), 0.45 + x * 0.6 + t * 0.43);
+    key.position.set(-201 + 13 * x, 116 - 10 * y + 10 * sin(1.6 * t), 0);
+    layers.position.set(-212 - x * 18, -94 + y * 12 - 9 * sin(1.3 * t), 0);
+    knot.position.set(218 + x * 12, 12 - 18 * y + 12 * sin(1.2 * t), 0);
+    pearl.position.set(146 - x * 16 + 14 * sin(t), 178 + y * 15 + 9 * cos(t), 0);
+    bead.position.set(-266 + x * 8 + 12 * sin(t * 1.4), 9 - y * 18, 0);
+    orange.position.set(227 - x * 20, -137 + y * 24 + 16 * sin(t * 1.5), 0);
     renderer.render(scene, camera);
   };
 }

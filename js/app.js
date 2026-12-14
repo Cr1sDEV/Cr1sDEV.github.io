@@ -59,11 +59,14 @@
     const agentDemo = projects.find((p) => p.id === "Whatsapp_Agent")?.demoUrl;
     if (agentDemo) document.getElementById("agent-demo").href = agentDemo;
 
-    const playBtn = document.getElementById("playstore-link-btn");
-    if (playBtn && cfg.playStoreUrl) {
-      playBtn.href = cfg.playStoreUrl;
-      playBtn.classList.remove("is-hidden");
-    }
+    const planifiaUrl = projects.find((p) => p.id === "PlanifIA_Seller")?.demoUrl;
+    document.querySelectorAll("[data-planifia-web]").forEach((link) => {
+      if (planifiaUrl) link.href = planifiaUrl;
+    });
+    document.querySelectorAll("[data-play-store]").forEach((link) => {
+      link.classList.toggle("is-hidden", !cfg.playStoreUrl);
+      if (cfg.playStoreUrl) link.href = cfg.playStoreUrl;
+    });
 
     const emailBtn = document.getElementById("contact-email-btn");
     const emailWrap = document.getElementById("contact-email-wrap");
@@ -127,79 +130,116 @@
   }
 
   /* ========================================================================
-     3. Retrato y objetos 3D. Solo se renderizan cuando cambia la vista.
+     3. Escenas independientes con pausa y alternativa estática.
      ======================================================================== */
-  function initSplitPortrait() {
-    const stage = document.getElementById("split-stage");
-    const slider = document.getElementById("portrait-split");
-    const canvas = document.getElementById("scene-canvas");
+  function initAnimation(stage, canvas, label, loadScene) {
     const poster = canvas.previousElementSibling;
+    const toggle = stage.querySelector(".motion-toggle");
     const target = { x: 0, y: 0 };
-    let x = 0, y = 0, frame = 0;
-    let draw, loading = false;
+    let x = 0, y = 0, elapsed = 0, last = 0, frame = 0;
+    let visible = false, paused = false, loading = false, failed = false;
+    let draw;
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+    }
 
     function showPoster() {
-      cancelAnimationFrame(frame);
-      frame = 0;
+      stop();
       canvas.hidden = true;
       poster.hidden = false;
+      toggle.hidden = true;
     }
 
-    function render() {
-      frame = 0;
-      if (reducedMotion.matches) return;
-      x += (target.x - x) * 0.15;
-      y += (target.y - y) * 0.15;
-      canvas.hidden = false;
-      draw(x, y);
-      poster.hidden = true;
-      if (Math.abs(target.x - x) + Math.abs(target.y - y) > 0.005) {
+    function fallback() {
+      failed = true;
+      showPoster();
+    }
+
+    function render(now) {
+      // Hasta 30 fotogramas por segundo, sin saltos al volver a la pestaña.
+      frame = requestAnimationFrame(render);
+      if (last && now - last < 32) return;
+      elapsed += last ? Math.min(now - last, 100) / 1000 : 0;
+      last = now;
+      x += (target.x - x) * 0.24;
+      y += (target.y - y) * 0.24;
+      if (canvas.hidden) canvas.hidden = false;
+      try {
+        draw(x, y, elapsed);
+        if (!poster.hidden) poster.hidden = true;
+        if (toggle.hidden) toggle.hidden = false;
+      } catch {
+        fallback();
+      }
+    }
+
+    async function sync() {
+      if (failed || reducedMotion.matches) return showPoster();
+      if (!visible || document.hidden) return stop();
+      toggle.hidden = !draw;
+      if (paused || loading || frame) return;
+      if (draw) {
         frame = requestAnimationFrame(render);
+        return;
       }
-    }
-
-    async function moveTo(nextX, nextY) {
-      if (reducedMotion.matches) return;
-      target.x = nextX;
-      target.y = nextY;
-      if (!draw) {
-        if (loading || !window.WebGL2RenderingContext) return;
-        loading = true;
-        try {
-          if (!canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" })) return;
-          const { createScene } = await import("./scene.js");
-          draw = createScene(canvas);
-        } catch {
-          showPoster();
-          return;
+      loading = true;
+      try {
+        if (!canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" })) {
+          return fallback();
         }
+        draw = await loadScene(canvas);
+      } catch {
+        fallback();
+      } finally {
+        loading = false;
       }
-      if (!frame) frame = requestAnimationFrame(render);
+      sync();
     }
 
-    slider.addEventListener("input", () => {
-      stage.style.setProperty("--split", slider.value + "%");
-      moveTo(slider.valueAsNumber / 50 - 1, 0);
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      toggle.setAttribute("aria-label", (paused ? "Reanudar" : "Pausar") + " animación de " + label);
+      toggle.querySelector("use").setAttribute("href", paused ? "#play" : "#pause");
+      stop();
+      sync();
     });
     function trackPointer(event) {
-      if (event.target === slider) return;
+      if (event.target.closest("button, input")) return;
       const rect = stage.getBoundingClientRect();
-      moveTo(2 * (event.clientX - rect.left) / rect.width - 1,
-        2 * (event.clientY - rect.top) / rect.height - 1);
+      target.x = 2 * (event.clientX - rect.left) / rect.width - 1;
+      target.y = 2 * (event.clientY - rect.top) / rect.height - 1;
     }
     stage.addEventListener("pointermove", trackPointer);
     stage.addEventListener("pointerdown", trackPointer);
-    stage.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "touch") return;
-      if (draw || loading) moveTo(0, 0);
+    stage.addEventListener("pointerleave", () => {
+      target.x = target.y = 0;
     });
-    canvas.addEventListener("webglcontextlost", () => {
-      draw = null;
-      showPoster();
-    });
-    reducedMotion.addEventListener("change", showPoster);
-    window.addEventListener("resize", () => {
-      if (draw && !canvas.hidden) moveTo(target.x, target.y);
+    canvas.addEventListener("webglcontextlost", fallback);
+    reducedMotion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    // Descuenta la barra fija y evita dibujar si apenas asoma la escena.
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.1;
+      sync();
+    }, { rootMargin: "-66px 0px 0px", threshold: 0.1 });
+    observer.observe(canvas.parentElement);
+    return target;
+  }
+
+  function initSplitPortrait() {
+    const stage = document.getElementById("split-stage");
+    const slider = document.getElementById("portrait-split");
+    const target = initAnimation(stage, document.getElementById("scene-canvas"), "portada",
+      async (canvas) => (await import("./scene.js?v=2")).createScene(canvas));
+    initAnimation(document.getElementById("planifia"), document.getElementById("lumi-canvas"), "Lumi",
+      async (canvas) => (await import("./lumi.js")).createLumi(canvas));
+
+    slider.addEventListener("input", () => {
+      stage.style.setProperty("--split", slider.value + "%");
+      target.x = slider.valueAsNumber / 50 - 1;
+      target.y = 0;
     });
   }
 

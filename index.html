@@ -24,7 +24,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
@@ -35,6 +35,8 @@
     </symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12m8-12v12"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24">
       <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
     </symbol>
@@ -115,6 +117,9 @@
               <svg class="icon" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
             </span>
           </label>
+          <button type="button" class="motion-toggle no-print" hidden aria-label="Pausar animación de portada">
+            <svg class="icon" aria-hidden="true"><use href="#pause"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -162,19 +167,35 @@
                 Android, web y escritorio
               </p>
               <h3>PlanifIA</h3>
-              <p>Convierte tus metas en hábitos y tareas diarias con Lumi, un asistente de IA que sigue tu progreso.</p>
-              <div class="feature-actions">
-                <button type="button" class="btn-editorial btn-editorial-primary" aria-expanded="false"
+              <p>Convierte tus metas en hábitos diarios con Lumi, tu asistente de IA.
+                <button type="button" class="btn-editorial" aria-expanded="false"
                   id="planifia-toggle" aria-controls="planifia-detail">
                   <span>Ver detalles</span> <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
                 </button>
-                <a class="btn-editorial" href="https://github.com/Cr1sDEV/PlanifIA_Seller"
-                  data-bind-repo="PlanifIA_Seller" target="_blank" rel="noopener noreferrer">
-                  <svg class="icon" aria-hidden="true"><use href="#github"/></svg> Código
+              </p>
+              <div class="feature-actions">
+                <a class="btn-editorial btn-editorial-primary" href="https://planifia.cl/"
+                  data-planifia-web target="_blank" rel="noopener noreferrer">
+                  Abrir web <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+                </a>
+                <a class="btn-editorial" data-play-store target="_blank" rel="noopener noreferrer"
+                  href="https://play.google.com/store/apps/details?id=cl.planifia.app&amp;hl=es_US">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#00a173" d="M3 1 16 9 12 13Z"/>
+                    <path fill="#00a6f0" d="M3 1v22l10-11Z"/>
+                    <path fill="#ec4058" d="M3 23 16 15 13 12Z"/>
+                    <path fill="#ffae19" d="m13 12 3-3 5 3-5 3Z"/>
+                  </svg> Google Play
                 </a>
               </div>
             </div>
-            <img class="feature-art" src="assets/3d/planifia.webp" width="1240" height="1040" alt="" />
+            <div class="feature-art lumi" role="img" aria-label="Lumi, la mascota verde de PlanifIA con una hoja en la cabeza">
+              <img src="assets/3d/lumi.webp" width="512" height="512" alt="" />
+              <canvas id="lumi-canvas" hidden></canvas>
+            </div>
+            <button type="button" class="motion-toggle no-print" hidden aria-label="Pausar animación de Lumi">
+              <svg class="icon" aria-hidden="true"><use href="#pause"/></svg>
+            </button>
           </article>
         </div>
       </div>
@@ -193,6 +214,8 @@
           </p>
 
           <div class="planifia-actions">
+            <a href="https://planifia.cl/" data-planifia-web class="btn-editorial btn-editorial-link"
+              target="_blank" rel="noopener noreferrer">Abrir PlanifIA en la web</a>
             <a
               href="https://github.com/Cr1sDEV/PlanifIA_Seller"
               target="_blank"
@@ -216,7 +239,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn-editorial btn-editorial-link is-hidden"
-              id="playstore-link-btn"
+              data-play-store
             >
               Abrir en Google Play
             </a>
@@ -462,8 +485,8 @@
   <!-- Notificación sutil al copiar enlace -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js"></script>
-  <script src="js/projects.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/projects.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

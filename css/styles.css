@@ -285,6 +285,21 @@ h1 span { color: var(--cobalt); }
 .portrait-coder { clip-path: inset(0 0 0 calc(var(--split) - 1px)); }
 .portrait-creator { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
 .scene { filter: drop-shadow(0 13px 10px #1f40b428); }
+.motion-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #354364;
+  background: #ffffffcf;
+  border: 1px solid #253c7829;
+  border-radius: 50%;
+}
+.motion-toggle:hover { color: var(--cobalt); background: white; }
+.motion-toggle .icon { width: 16px; height: 16px; }
 .split-control {
   position: absolute;
   left: 10%;
@@ -358,7 +373,28 @@ h1 span { color: var(--cobalt); }
 .feature-actions .btn-editorial { font-size: .9rem; gap: .45rem; }
 .feature-actions .btn-editorial-primary { background: var(--accent); padding: .75rem 1rem; border-radius: 11px; box-shadow: none; }
 .feature-actions .btn-editorial-primary:hover { background: var(--obsidian); }
-.feature-actions [aria-expanded="true"] svg { transform: rotate(-90deg); }
+#planifia-toggle { padding: 0; color: var(--accent); font-size: .91em; gap: .18rem; }
+#planifia-toggle:hover { text-decoration: underline; }
+#planifia-toggle[aria-expanded="true"] svg { transform: rotate(-90deg); }
+.lumi { aspect-ratio: 1; pointer-events: none; }
+.lumi img, .lumi canvas { display: block; width: 100%; height: 100%; }
+.lumi::before {
+  content: "";
+  position: absolute;
+  bottom: 6%;
+  left: 17%;
+  width: 66%;
+  height: 11%;
+  background: radial-gradient(ellipse, #53468442, transparent 70%);
+  z-index: -1;
+}
+.planner .feature-actions { gap: clamp(.7rem, 1.15vw, 1.25rem); }
+.planner [data-play-store] { min-height: 44px; }
+.planner [data-play-store] svg { stroke: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .agent .feature-art { transition: translate 480ms var(--ease-editorial); }
+  .agent:is(:hover, :focus-within) .feature-art { translate: 0 -8px; }
+}
 
 /* ==========================================================================
    Secciones Editoriales Inferiores
@@ -992,6 +1028,8 @@ h1 span { color: var(--cobalt); }
 }
 
 @media (max-width: 585px) {
+  .motion-toggle { right: 5px; bottom: 5px; width: 34px; height: 34px; }
+  .planner .motion-toggle { right: 10px; bottom: 10px; }
   .contact-identity { flex-wrap: wrap; }
   .contact-meta { font-size: .88rem; }
   #contact-email-wrap { display: block; }
@@ -1006,6 +1044,7 @@ h1 span { color: var(--cobalt); }
   .feature-art { width: 43%; right: 0; top: 45%; }
 }
 @media (max-width: 380px) {
+  .planner .feature-actions .btn-editorial { font-size: .83rem; }
   .container { width: calc(100% - 1.75rem); }
   .header-actions { gap: .25rem; }
   .header-github-link { padding: .65rem; }
