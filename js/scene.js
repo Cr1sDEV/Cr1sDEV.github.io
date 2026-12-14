@@ -24,7 +24,7 @@ function studio() {
   return texture;
 }
 
-function add(parent, object, x, y, z = 0) {
+function add(parent, object, x = 0, y = 0, z = 0) {
   parent.add(object);
   object.position.set(x, y, z);
   return object;
@@ -57,6 +57,51 @@ function codeKey(scene, graphite, white) {
   return key;
 }
 
+// Al inclinar el conjunto, las esferas siguen el trazado de su órbita.
+function orbit(scene, radius, tilt, speed, metal) {
+  const ring = add(scene, new T.Group(), 0, 0, -300);
+  const path = new T.CatmullRomCurve3(Array.from({ length: 48 }, (_, i) => {
+    const a = i * Math.PI / 24;
+    return new T.Vector3(radius * Math.cos(a), radius * Math.sin(a), 0);
+  }), true);
+  const wire = new T.MeshBasicMaterial({
+    color: tilt > 0 ? "#996950" : "#855267", transparent: true, opacity: 0.34, depthWrite: false,
+  });
+  add(ring, new T.Mesh(new T.TubeGeometry(path, 144, 0.75, 6, true), wire));
+  const satellites = [10, 4, 6].map((r) =>
+    add(ring, new T.Mesh(new T.SphereGeometry(r, 24, 16), metal)));
+
+  return (x, y, t) => {
+    ring.rotation.set(0.93 + 0.09 * Math.sin(t * 0.45) + y * 0.12, 0,
+      tilt + 0.1 * Math.sin(t * 0.36 + tilt) + x * 0.11, "ZXY");
+    satellites.forEach((sphere, i) => {
+      const a = speed * t + tilt + (i === 1 ? -0.12 : i * Math.PI / 2);
+      sphere.position.set(radius * Math.cos(a), radius * Math.sin(a), 0);
+      sphere.scale.setScalar(1 + 0.28 * Math.sin(a));
+    });
+  };
+}
+
+// Texturas de código pequeñas, creadas una sola vez.
+function snippet(scene, lines) {
+  const label = document.createElement("canvas");
+  label.width = 512;
+  label.height = 144;
+  const ctx = label.getContext("2d");
+  ctx.font = "bold 47px monospace";
+  ctx.textBaseline = "middle";
+  lines.forEach((line, i) => {
+    ctx.fillStyle = i ? "#574d49" : "#842f43";
+    ctx.fillText(line, 4, 35 + i * 65);
+  });
+  const map = new T.CanvasTexture(label);
+  map.colorSpace = T.SRGBColorSpace;
+  const ink = new T.MeshBasicMaterial({ map, transparent: true, opacity: 0.69, depthWrite: false });
+  const panel = add(scene, new T.Mesh(new T.RoundedBoxGeometry(1, 1, 1, 0), ink));
+  panel.scale.set(171, 48, 0.01);
+  return panel;
+}
+
 export function createScene(canvas) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   const scene = new T.Scene();
@@ -69,23 +114,34 @@ export function createScene(canvas) {
 
   const graphite = material("#333437", 0.43, 0.29);
   const white = material("#fcfaf5", 0.15, 0.35);
+  const bronze = material("#b8966d", 0.83, 0.27);
+  const wine = material("#883f4e", 0.38, 0.25);
+  const outerOrbit = orbit(scene, 294, 0.48, 0.46, wine);
+  const innerOrbit = orbit(scene, 269, -0.54, -0.57, bronze);
+  const api = snippet(scene, ["async def plan():", "  await lumi()"]);
+  const stack = snippet(scene, ["FastAPI", "  Supabase"]);
   const key = codeKey(scene, graphite, white);
+  key.scale.setScalar(0.9);
   const layers = add(scene, new T.Group(), -212, -94);
+  layers.scale.setScalar(0.9);
   for (const level of [-1, 0, 1]) {
     box(layers, level ? white : graphite, 87, 87, 17, 8, 25 * level);
   }
   const knot = add(scene, new T.Mesh(
-    new T.TorusKnotGeometry(37, 14, 192, 32), material("#b8966d", 0.83, 0.27)
+    new T.TorusKnotGeometry(35, 13, 192, 32), bronze
   ), 218, 12);
-  const pearl = add(scene, new T.Mesh(new T.SphereGeometry(17, 48, 32), material("#efe8e1", 0.9, 0.21)), 146, 178);
-  const bead = add(scene, new T.Mesh(new T.SphereGeometry(11, 32, 24), graphite), -266, 9);
-  const copper = add(scene, new T.Mesh(new T.SphereGeometry(13, 32, 24), material("#883f4e")), 227, -137);
 
   return function draw(x, y, t = 0) {
     const scale = Math.min(1.6, Math.max(1.2, window.devicePixelRatio) * canvas.clientWidth / 620);
     const width = Math.round(scale * 620);
     if (canvas.width !== width) renderer.setSize(width, Math.round(scale * 520), false);
     const { sin, cos } = Math;
+    outerOrbit(x, y, t);
+    innerOrbit(x, y, t);
+    api.position.set(221 - 7 * x, 121 + 4 * sin(t) + 6 * y, -50);
+    stack.position.set(-151 - 8 * x, 9 + 4 * cos(t) + 5 * y, -50);
+    api.rotation.set(0.12 * y, -0.22 + x * 0.2, 0.07);
+    stack.rotation.set(0.15 * y, 0.22 + x * 0.2, -0.06);
     key.rotation.set(0.23 + y * 0.3 + 0.14 * sin(t), 0.42 + x * 0.42 + 0.25 * sin(t * 0.8), 0.28 - y * 0.12);
     layers.rotation.set(-0.98 + y * 0.24, -0.12 + x * 0.24, 0.68 + x * 0.4 + 0.32 * sin(t));
     layers.children.forEach((layer, i) => {
@@ -96,9 +152,6 @@ export function createScene(canvas) {
     key.position.set(-201 + 13 * x, 116 - 10 * y + 10 * sin(1.6 * t), 0);
     layers.position.set(-212 - x * 18, -94 + y * 12 - 9 * sin(1.3 * t), 0);
     knot.position.set(218 + x * 12, 12 - 18 * y + 12 * sin(1.2 * t), 0);
-    pearl.position.set(146 - x * 16 + 14 * sin(t), 178 + y * 15 + 9 * cos(t), 0);
-    bead.position.set(-266 + x * 8 + 12 * sin(t * 1.4), 9 - y * 18, 0);
-    copper.position.set(227 - x * 20, -137 + y * 24 + 16 * sin(t * 1.5), 0);
     renderer.render(scene, camera);
   };
 }

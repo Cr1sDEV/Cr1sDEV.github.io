@@ -24,7 +24,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
@@ -99,19 +99,19 @@
         </div>
 
         <div class="split-stage" id="split-stage">
-          <div class="orbit" aria-hidden="true"></div>
-          <div class="portrait-stack">
-            <img src="assets/portrait/cristobal-formal.png" class="portrait-img"
-              alt="Retrato de Cristóbal Soto" fetchpriority="high" />
-            <img src="assets/portrait/cristobal-formal.png" class="portrait-img portrait-mono" alt="" />
-          </div>
           <div class="scene" aria-hidden="true">
-            <img src="assets/3d/portada.webp?v=4" alt="" width="1240" height="1040" />
+            <img src="assets/3d/portada.webp?v=5" alt="" width="992" height="832" />
             <canvas id="scene-canvas" hidden></canvas>
           </div>
+          <div class="portrait-stack" role="img" aria-label="Cristóbal Soto, retrato interactivo con ilustración anime a la izquierda y fotografía a la derecha">
+            <img src="assets/portrait/cristobal-formal.png" class="portrait-img portrait-photo"
+              alt="" fetchpriority="high" />
+            <img src="assets/portrait/cristobal-anime.png" class="portrait-img portrait-anime"
+              alt="" fetchpriority="high" />
+          </div>
           <label class="split-control no-print">
-            <input type="range" min="0" max="100" value="0" id="portrait-split"
-              aria-label="Porcentaje del retrato en blanco y negro" />
+            <input type="range" min="0" max="100" value="50" id="portrait-split"
+              aria-label="Porcentaje de ilustración anime en el retrato" />
             <span aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
             </span>
@@ -486,6 +486,6 @@
 
   <script src="js/config.js?v=4"></script>
   <script src="js/projects.js?v=2"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

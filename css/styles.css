@@ -247,7 +247,7 @@ h1 span { color: var(--wine); }
 .hero-actions, .feature-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; }
 .hero-actions .btn-editorial { font-size: 1.01rem; }
 .split-stage {
-  --split: 0%;
+  --split: 50%;
   position: relative;
   align-self: end;
   width: 100%;
@@ -262,13 +262,6 @@ h1 span { color: var(--wine); }
   background: radial-gradient(#96785c34 1.1px,transparent 1.3px) 50% 50% / 22px 22px;
   mask-image: radial-gradient(ellipse at center,black 35%,transparent 75%);
 }
-.orbit, .orbit::after {
-  position: absolute;
-  border: 1px solid #94795848;
-  border-radius: 50%;
-}
-.orbit { inset: 15% 3% 8%; transform: rotate(-27deg); }
-.orbit::after { content: ""; inset: 10% -3%; transform: rotate(55deg); }
 .portrait-stack {
   position: absolute;
   inset: auto 12% 0;
@@ -281,11 +274,11 @@ h1 span { color: var(--wine); }
   height: 100%;
   pointer-events: none;
 }
-.portrait-mono {
-  filter: grayscale(1) contrast(1.1);
+.portrait-photo { clip-path: inset(0 0 0 max(0px, var(--split) - .5px)); }
+.portrait-anime {
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
-.scene { filter: drop-shadow(0 13px 10px #402c1926); }
+.scene { filter: drop-shadow(0 9px 8px #402c1924); }
 .motion-toggle {
   position: absolute;
   right: 12px;

@@ -232,14 +232,32 @@
     const stage = document.getElementById("split-stage");
     const slider = document.getElementById("portrait-split");
     const target = initAnimation(stage, document.getElementById("scene-canvas"), "portada",
-      async (canvas) => (await import("./scene.js?v=4")).createScene(canvas));
+      async (canvas) => (await import("./scene.js?v=5")).createScene(canvas));
     initAnimation(document.getElementById("planifia"), document.getElementById("lumi-canvas"), "Lumi",
       async (canvas) => (await import("./lumi.js")).createLumi(canvas));
 
-    slider.addEventListener("input", () => {
+    function updateSplit() {
       stage.style.setProperty("--split", slider.value + "%");
+      slider.setAttribute("aria-valuetext", slider.value + "% anime, " + (100 - slider.valueAsNumber) + "% fotografía");
       target.x = slider.valueAsNumber / 50 - 1;
       target.y = 0;
+    }
+    slider.addEventListener("input", updateSplit);
+    updateSplit();
+
+    // Si falta una de las dos imágenes, muestra la otra a tamaño completo.
+    const portrait = stage.querySelector(".portrait-stack");
+    portrait.querySelectorAll("img").forEach((img) => {
+      function useSinglePortrait() {
+        const photo = img.classList.contains("portrait-anime");
+        img.hidden = true;
+        slider.parentElement.hidden = true;
+        slider.value = photo ? "0" : "100";
+        portrait.setAttribute("aria-label", photo ? "Retrato de Cristóbal Soto" : "Cristóbal Soto en estilo anime");
+        updateSplit();
+      }
+      if (img.complete && !img.naturalWidth) useSinglePortrait();
+      else img.addEventListener("error", useSinglePortrait, { once: true });
     });
   }
 
