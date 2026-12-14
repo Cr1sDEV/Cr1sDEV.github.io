@@ -232,7 +232,7 @@
     const stage = document.getElementById("split-stage");
     const slider = document.getElementById("portrait-split");
     const target = initAnimation(stage, document.getElementById("scene-canvas"), "portada",
-      async (canvas) => (await import("./scene.js?v=2")).createScene(canvas));
+      async (canvas) => (await import("./scene.js?v=4")).createScene(canvas));
     initAnimation(document.getElementById("planifia"), document.getElementById("lumi-canvas"), "Lumi",
       async (canvas) => (await import("./lumi.js")).createLumi(canvas));
 

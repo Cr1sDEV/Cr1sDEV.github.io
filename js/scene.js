@@ -7,7 +7,7 @@ function studio() {
   map.height = 256;
   const ctx = map.getContext("2d");
   const gradient = ctx.createLinearGradient(0, 0, 0, 256);
-  ["#f4faff", "#a4baff", "#283462", "#435bb0", "#c4ddff"].forEach((color, i) => {
+  ["#fffdf7", "#dfdcd6", "#383537", "#756a60", "#e8dfd8"].forEach((color, i) => {
     gradient.addColorStop(i / 4, color);
   });
   ctx.fillStyle = gradient;
@@ -39,9 +39,9 @@ function box(parent, mat, w, h, depth, radius, z) {
   return add(parent, new T.Mesh(geo, mat), 0, 0, z);
 }
 
-function codeKey(scene, blue, white) {
+function codeKey(scene, graphite, white) {
   const key = add(scene, new T.Group(), -201, 116);
-  box(key, blue, 106, 103, 39, 19, 0);
+  box(key, graphite, 106, 103, 39, 19, 0);
   // Glifo </> en relieve.
   function stroke(x1, y1, x2, y2) {
     const dx = x2 - x1, dy = y2 - y1;
@@ -63,25 +63,25 @@ export function createScene(canvas) {
   scene.environment = studio();
   const camera = new T.OrthographicCamera(-310, 310, 260, -260, 1, 1500);
   camera.position.z = 750;
-  scene.add(new T.HemisphereLight(0xffffff, 0x93aaff, 1.1));
-  add(scene, new T.DirectionalLight(0xfffaff, 1.95), -4, 6, 4);
-  add(scene, new T.DirectionalLight(0xebf8ff, 2.5), 3, 2, -3);
+  scene.add(new T.HemisphereLight(0xffffff, 0xb8a99c, 1.1));
+  add(scene, new T.DirectionalLight(0xfffaf3, 1.95), -4, 6, 4);
+  add(scene, new T.DirectionalLight(0xfff7ed, 2.5), 3, 2, -3);
 
-  const blue = material("#254ffe", 0.24, 0.24);
-  const white = material("#ffffff", 0.15, 0.33);
-  const key = codeKey(scene, blue, white);
+  const graphite = material("#333437", 0.43, 0.29);
+  const white = material("#fcfaf5", 0.15, 0.35);
+  const key = codeKey(scene, graphite, white);
   const layers = add(scene, new T.Group(), -212, -94);
   for (const level of [-1, 0, 1]) {
-    box(layers, level ? white : blue, 87, 87, 17, 8, 25 * level);
+    box(layers, level ? white : graphite, 87, 87, 17, 8, 25 * level);
   }
   const knot = add(scene, new T.Mesh(
-    new T.TorusKnotGeometry(37, 14, 192, 32), material("#385bff", 0.52, 0.2)
+    new T.TorusKnotGeometry(37, 14, 192, 32), material("#b8966d", 0.83, 0.27)
   ), 218, 12);
-  const pearl = add(scene, new T.Mesh(new T.SphereGeometry(17, 48, 32), material("#e5ebff", 0.86, 0.15)), 146, 178);
-  const bead = add(scene, new T.Mesh(new T.SphereGeometry(11, 32, 24), blue), -266, 9);
-  const orange = add(scene, new T.Mesh(new T.SphereGeometry(13, 32, 24), material("#ff9831")), 227, -137);
+  const pearl = add(scene, new T.Mesh(new T.SphereGeometry(17, 48, 32), material("#efe8e1", 0.9, 0.21)), 146, 178);
+  const bead = add(scene, new T.Mesh(new T.SphereGeometry(11, 32, 24), graphite), -266, 9);
+  const copper = add(scene, new T.Mesh(new T.SphereGeometry(13, 32, 24), material("#883f4e")), 227, -137);
 
-  return function draw(x, y, t) {
+  return function draw(x, y, t = 0) {
     const scale = Math.min(1.6, Math.max(1.2, window.devicePixelRatio) * canvas.clientWidth / 620);
     const width = Math.round(scale * 620);
     if (canvas.width !== width) renderer.setSize(width, Math.round(scale * 520), false);
@@ -98,7 +98,7 @@ export function createScene(canvas) {
     knot.position.set(218 + x * 12, 12 - 18 * y + 12 * sin(1.2 * t), 0);
     pearl.position.set(146 - x * 16 + 14 * sin(t), 178 + y * 15 + 9 * cos(t), 0);
     bead.position.set(-266 + x * 8 + 12 * sin(t * 1.4), 9 - y * 18, 0);
-    orange.position.set(227 - x * 20, -137 + y * 24 + 16 * sin(t * 1.5), 0);
+    copper.position.set(227 - x * 20, -137 + y * 24 + 16 * sin(t * 1.5), 0);
     renderer.render(scene, camera);
   };
 }

@@ -11,7 +11,7 @@ window.PORTFOLIO_CONFIG = {
   handle: "Cr1sDEV",
   role: "Desarrollador Full-Stack · IA · Móvil & IoT",
   githubUsername: "Cr1sDEV",
-  avatarUrl: "assets/portrait/cristobal-soto.png",
+  avatarUrl: "assets/portrait/cristobal-formal.png",
 
   playStoreUrl: "https://play.google.com/store/apps/details?id=cl.planifia.app&hl=es_US",
 
