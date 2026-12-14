@@ -1,12 +1,12 @@
 /**
- * Configuración central del portafolio de Cristobal Soto (@Cr1sDEV).
+ * Configuración central del portafolio de Cristóbal Soto (@Cr1sDEV).
  *
  * Si cambias tu nombre de usuario en GitHub o agregas el enlace de PlanifIA
  * en Google Play Store, basta con actualizar este archivo y todo el sitio
  * se actualizará automáticamente.
  */
 window.PORTFOLIO_CONFIG = {
-  name: "Cristobal Soto",
+  name: "Cristóbal Soto",
   fullName: "Cristóbal Andrés Soto Valenzuela",
   handle: "Cr1sDEV",
   role: "Desarrollador Full-Stack · IA · Móvil & IoT",

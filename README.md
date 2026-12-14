@@ -4,9 +4,11 @@ Portafolio profesional y currículum interactivo en HTML5, CSS3 y JavaScript pur
 
 ## Características principales
 
-- **Portada de retrato dividido interactivo**: combina una ilustración editorial (`producto & IA`) y fotografía formal de estudio (`<full-stack>`) alineadas píxel a píxel, con desplazamiento suave al mover el cursor en escritorio y controles táctiles en móvil.
-- **Proyecto estrella PlanifIA**: presenta la aplicación multiplataforma lista para Google Play (`PlanifIA_Seller`, `v2.3.6`), su asistente **Lumi**, Supabase e IA híbrida (Ollama local + GPT-6 Luna), junto a `PlanifIA` Estudio.
-- **Índice abierto de proyectos**: los 13 repositorios principales de [`@Cr1sDEV`](https://github.com/Cr1sDEV) con filtros por categoría, búsqueda instantánea y despliegue en línea.
+- **Portada interactiva** con un control deslizante para alternar la ilustración y la foto. Se puede arrastrar, tocar o usar con las flechas del teclado.
+- **Escena 3D** que responde al puntero y al control del retrato. [La escena](js/scene.js) carga Three.js bajo demanda. Si el dispositivo no admite WebGL 2 o prefiere movimiento reducido, se mantiene la [vista estática](assets/3d/portada.webp).
+- **[Mostrador](https://github.com/Cr1sDEV/Whatsapp_Agent)**, agente de WhatsApp para tiendas, con [demo en Vercel](https://whatsapp-agent-olive-gamma.vercel.app/) y la [mascota original del proyecto](https://github.com/Cr1sDEV/Whatsapp_Agent/blob/main/public/mostrador-3d.webp).
+- **PlanifIA** para Android, web y escritorio. La sección de detalles presenta a Lumi, la arquitectura de IA híbrida y los repositorios de la aplicación y la versión Estudio.
+- **Catálogo de 14 proyectos** con filtros por categoría, búsqueda y detalles desplegables. En [js/projects.js](js/projects.js), `demoUrl` permite enlazar una demo externa y `hasLiveDemo` conserva la ruta de GitHub Pages.
 - **Perfil técnico y CV imprimible**: diseño limpio preparado para guardar o imprimir como PDF directamente desde el navegador.
 
 ## Personalización rápida
@@ -24,7 +26,7 @@ Edita [`js/config.js`](js/config.js) para ajustar en un solo lugar:
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Luego abre `http://127.0.0.1:8765/`.
+Luego abre `http://127.0.0.1:8765/`. El servidor HTTP permite cargar los módulos de la escena. El sitio incluye una compilación ES de Three.js 0.187.0 con RoundedBoxGeometry y su [licencia MIT](js/vendor/three.LICENSE.txt).
 
 ## Actualizar GitHub Pages
 

@@ -3,13 +3,12 @@
 
   const cfg = window.PORTFOLIO_CONFIG;
   const projects = window.PORTFOLIO_PROJECTS || [];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const state = {
     filter: "all",
     search: "",
-    expandedIds: new Set(["PlanifIA_Seller"]),
+    expandedIds: new Set(["Whatsapp_Agent"]),
   };
 
   /* ========================================================================
@@ -56,6 +55,9 @@
         avatarEl.src = cfg.avatarUrl;
       }
     }
+
+    const agentDemo = projects.find((p) => p.id === "Whatsapp_Agent")?.demoUrl;
+    if (agentDemo) document.getElementById("agent-demo").href = agentDemo;
 
     const playBtn = document.getElementById("playstore-link-btn");
     if (playBtn && cfg.playStoreUrl) {
@@ -125,98 +127,79 @@
   }
 
   /* ========================================================================
-     3. Retrato Dual Interactivo con Inercia (requestAnimationFrame lerp)
+     3. Retrato y objetos 3D. Solo se renderizan cuando cambia la vista.
      ======================================================================== */
   function initSplitPortrait() {
     const stage = document.getElementById("split-stage");
-    const hero = document.getElementById("inicio");
-    const mobileBtns = Array.from(document.querySelectorAll(".split-toggle-btn"));
-    if (!stage || !hero) return;
+    const slider = document.getElementById("portrait-split");
+    const canvas = document.getElementById("scene-canvas");
+    const poster = canvas.previousElementSibling;
+    const target = { x: 0, y: 0 };
+    let x = 0, y = 0, frame = 0;
+    let draw, loading = false;
 
-    let targetSplit = 50;
-    let currentSplit = 50;
-    let targetShift = 0;
-    let currentShift = 0;
-    let rafId = null;
+    function showPoster() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      canvas.hidden = true;
+      poster.hidden = false;
+    }
 
-    function updateFacetState(splitValue) {
-      if (splitValue > 56) {
-        stage.setAttribute("data-active-facet", "product");
-      } else if (splitValue < 44) {
-        stage.setAttribute("data-active-facet", "code");
-      } else {
-        stage.setAttribute("data-active-facet", "balanced");
+    function render() {
+      frame = 0;
+      if (reducedMotion.matches) return;
+      x += (target.x - x) * 0.15;
+      y += (target.y - y) * 0.15;
+      canvas.hidden = false;
+      draw(x, y);
+      poster.hidden = true;
+      if (Math.abs(target.x - x) + Math.abs(target.y - y) > 0.005) {
+        frame = requestAnimationFrame(render);
       }
     }
 
-    function applySplit(splitValue, shiftValue) {
-      stage.style.setProperty("--split", splitValue.toFixed(2));
-      stage.style.setProperty("--shift", `${shiftValue.toFixed(2)}px`);
-      updateFacetState(splitValue);
-    }
-
-    function tick() {
-      currentSplit += (targetSplit - currentSplit) * 0.1;
-      currentShift += (targetShift - currentShift) * 0.1;
-
-      applySplit(currentSplit, currentShift);
-
-      if (
-        Math.abs(targetSplit - currentSplit) > 0.08 ||
-        Math.abs(targetShift - currentShift) > 0.05
-      ) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        currentSplit = targetSplit;
-        currentShift = targetShift;
-        applySplit(currentSplit, currentShift);
-        rafId = null;
+    async function moveTo(nextX, nextY) {
+      if (reducedMotion.matches) return;
+      target.x = nextX;
+      target.y = nextY;
+      if (!draw) {
+        if (loading || !window.WebGL2RenderingContext) return;
+        loading = true;
+        try {
+          if (!canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" })) return;
+          const { createScene } = await import("./scene.js");
+          draw = createScene(canvas);
+        } catch {
+          showPoster();
+          return;
+        }
       }
+      if (!frame) frame = requestAnimationFrame(render);
     }
 
-    function setSplitTarget(nextSplit, nextShift = 0) {
-      targetSplit = Math.max(8, Math.min(92, nextSplit));
-      targetShift = nextShift;
-      if (reducedMotion) {
-        currentSplit = targetSplit;
-        currentShift = 0;
-        applySplit(currentSplit, 0);
-        return;
-      }
-      if (rafId === null) {
-        rafId = requestAnimationFrame(tick);
-      }
+    slider.addEventListener("input", () => {
+      stage.style.setProperty("--split", slider.value + "%");
+      moveTo(slider.valueAsNumber / 50 - 1, 0);
+    });
+    function trackPointer(event) {
+      if (event.target === slider) return;
+      const rect = stage.getBoundingClientRect();
+      moveTo(2 * (event.clientX - rect.left) / rect.width - 1,
+        2 * (event.clientY - rect.top) / rect.height - 1);
     }
-
-    if (!isTouchDevice && !reducedMotion) {
-      stage.addEventListener(
-        "pointermove",
-        (e) => {
-          const rect = stage.getBoundingClientRect();
-          if (rect.width <= 0) return;
-          // norm: -1 (izquierda -> producto & IA -> split sube hacia 90%)
-          //       +1 (derecha  -> <full-stack> -> split baja hacia 10%)
-          const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-          const norm = (relX - 0.5) * 2;
-          const nextSplit = 50 - norm * 40;
-          const nextShift = -norm * 10;
-          setSplitTarget(nextSplit, nextShift);
-        },
-        { passive: true }
-      );
-
-      stage.addEventListener("pointerleave", () => {
-        setSplitTarget(50, 0);
-      });
-    }
-
-    mobileBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const val = Number(btn.getAttribute("data-split-target") || "50");
-        mobileBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        const shift = val > 50 ? 6 : val < 50 ? -6 : 0;
-        setSplitTarget(val, shift);
-      });
+    stage.addEventListener("pointermove", trackPointer);
+    stage.addEventListener("pointerdown", trackPointer);
+    stage.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
+      if (draw || loading) moveTo(0, 0);
+    });
+    canvas.addEventListener("webglcontextlost", () => {
+      draw = null;
+      showPoster();
+    });
+    reducedMotion.addEventListener("change", showPoster);
+    window.addEventListener("resize", () => {
+      if (draw && !canvas.hidden) moveTo(target.x, target.y);
     });
   }
 
@@ -264,7 +247,7 @@
       .map((p) => {
         const isExpanded = state.expandedIds.has(p.id);
         const repoUrl = cfg ? cfg.getRepoUrl(p.repo) : `#${p.repo}`;
-        const demoUrl = p.hasLiveDemo && cfg ? cfg.getPagesUrl(p.repo) : null;
+        const demoUrl = p.demoUrl || (p.hasLiveDemo && cfg ? cfg.getPagesUrl(p.repo) : null);
         const extraRepoUrl = p.extraRepo && cfg ? cfg.getRepoUrl(p.extraRepo) : null;
         const drawerId = `drawer-${p.id}`;
 
@@ -293,7 +276,7 @@
               </span>
             </button>
 
-            <div class="project-drawer" id="${escapeHtml(drawerId)}">
+            <div class="project-drawer" id="${escapeHtml(drawerId)}" ${isExpanded ? "" : "inert"}>
               <div class="project-drawer-inner">
                 <div class="project-drawer-content">
                   <div>
@@ -400,6 +383,7 @@
 
         const willExpand = !row.classList.contains("is-expanded");
         row.classList.toggle("is-expanded", willExpand);
+        row.querySelector(".project-drawer").inert = !willExpand;
         trigger.setAttribute("aria-expanded", String(willExpand));
         const actionEl = trigger.querySelector(".project-row-action");
         if (actionEl) {
@@ -418,19 +402,52 @@
      5. Navegación Móvil, Copiar GitHub e Impresión CV
      ======================================================================== */
   function initNavigationAndExtras() {
+    const planButton = document.getElementById("planifia-toggle");
+    const detail = document.getElementById("planifia-detail");
+    planButton.addEventListener("click", () => {
+      detail.hidden = !detail.hidden;
+      planButton.setAttribute("aria-expanded", String(!detail.hidden));
+      planButton.querySelector("span").textContent = detail.hidden ? "Ver detalles" : "Ocultar detalles";
+      if (!detail.hidden) detail.scrollIntoView({ block: "nearest" });
+    });
+
     const mobileBtn = document.getElementById("mobile-menu-btn");
     const nav = document.getElementById("main-nav");
     if (mobileBtn && nav) {
-      mobileBtn.addEventListener("click", () => {
-        const open = nav.classList.toggle("is-open");
+      function setMenu(open) {
+        nav.classList.toggle("is-open", open);
         mobileBtn.setAttribute("aria-expanded", String(open));
+        mobileBtn.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+        if (open) nav.querySelector("a").focus({ preventScroll: true });
+      }
+      mobileBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+      document.addEventListener("click", (event) => {
+        if (nav.classList.contains("is-open") && !mobileBtn.contains(event.target)) setMenu(false);
       });
-      nav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          nav.classList.remove("is-open");
-          mobileBtn.setAttribute("aria-expanded", "false");
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("is-open")) {
+          setMenu(false);
+          mobileBtn.focus();
+        }
+      });
+
+      const links = Array.from(nav.querySelectorAll("a"));
+      const sections = links.map((link) => document.querySelector(link.hash));
+      let previous = -1;
+      function markSection() {
+        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        const active = atEnd ? links.length - 1 : sections.findLastIndex(
+          (section) => section.getBoundingClientRect().top <= 120
+        );
+        if (active === previous) return;
+        previous = active;
+        links.forEach((link, index) => {
+          if (index === active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
         });
-      });
+      }
+      window.addEventListener("scroll", markSection, { passive: true });
+      markSection();
     }
 
     document.getElementById("copy-github-btn")?.addEventListener("click", async () => {

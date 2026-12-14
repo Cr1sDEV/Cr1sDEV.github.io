@@ -4,6 +4,26 @@
  */
 window.PORTFOLIO_PROJECTS = [
   {
+    id: "Whatsapp_Agent",
+    repo: "Whatsapp_Agent",
+    demoUrl: "https://whatsapp-agent-olive-gamma.vercel.app/",
+    title: "Mostrador — Agente de WhatsApp",
+    badge: "Demo en vivo",
+    featured: true,
+    categories: ["ia", "web"],
+    summary:
+      "Agente de IA para tiendas que consulta precios, variantes y stock en el catálogo de cada negocio.",
+    description:
+      "Cuando un cliente pregunta por una talla, Mostrador busca el producto y comprueba qué variantes están disponibles antes de responder. Cada tienda configura su catálogo, moneda, horarios, envíos y medios de pago.",
+    architecture: "WhatsApp Cloud API → Webhook de Meta → Agente → Catálogo de la tienda",
+    highlights: [
+      "Simulador de Calzado Sur para probar el agente sin conectar un número de WhatsApp.",
+      "Compatible con Gemini y OpenAI, con un modo local que funciona sin claves de IA.",
+      "Verificación de la firma de Meta y control de mensajes duplicados.",
+    ],
+    stack: ["Next.js", "TypeScript", "WhatsApp Cloud API", "Firestore", "Prisma", "Gemini", "OpenAI"],
+  },
+  {
     id: "PlanifIA_Seller",
     repo: "PlanifIA_Seller",
     title: "PlanifIA — App Multiplataforma (Play Store)",
