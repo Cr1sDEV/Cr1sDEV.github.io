@@ -248,7 +248,7 @@ h1 span { color: var(--cobalt); }
 .hero-actions, .feature-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; }
 .hero-actions .btn-editorial { font-size: 1.01rem; }
 .split-stage {
-  --split: 50%;
+  --split: 0%;
   position: relative;
   align-self: end;
   width: 100%;
@@ -272,7 +272,7 @@ h1 span { color: var(--cobalt); }
 .orbit::after { content: ""; inset: 10% -3%; transform: rotate(55deg); }
 .portrait-stack {
   position: absolute;
-  inset: auto 10% 0;
+  inset: auto 12% 0;
   aspect-ratio: 1;
 }
 .portrait-img, .scene, .scene img, .scene canvas {
@@ -282,8 +282,10 @@ h1 span { color: var(--cobalt); }
   height: 100%;
   pointer-events: none;
 }
-.portrait-coder { clip-path: inset(0 0 0 calc(var(--split) - 1px)); }
-.portrait-creator { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.portrait-mono {
+  filter: grayscale(1) contrast(1.1);
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
 .scene { filter: drop-shadow(0 13px 10px #1f40b428); }
 .motion-toggle {
   position: absolute;
@@ -300,12 +302,13 @@ h1 span { color: var(--cobalt); }
 }
 .motion-toggle:hover { color: var(--cobalt); background: white; }
 .motion-toggle .icon { width: 16px; height: 16px; }
+.split-stage .motion-toggle { top: 12px; bottom: auto; }
 .split-control {
   position: absolute;
-  left: 10%;
-  width: 80%;
+  left: 12%;
+  width: 76%;
   height: 44px;
-  bottom: 10%;
+  bottom: 4%;
 }
 .split-control input {
   position: absolute;

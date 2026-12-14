@@ -4,7 +4,7 @@ Portafolio profesional y currículum interactivo en HTML5, CSS3 y JavaScript pur
 
 ## Características principales
 
-- **Portada interactiva** con un control deslizante para alternar la ilustración y la foto. Se puede arrastrar, tocar o usar con las flechas del teclado.
+- **Portada interactiva** con el retrato a color y un control deslizante para verlo en blanco y negro. Se puede arrastrar, tocar o usar con las flechas del teclado.
 - **Animaciones 3D** de la [portada](js/scene.js) y de [Lumi](js/lumi.js) con Three.js. Se activan al entrar en pantalla, responden al puntero y se pueden pausar por separado. Con movimiento reducido o sin WebGL 2 se muestran imágenes estáticas.
 - **[Mostrador](https://github.com/Cr1sDEV/Whatsapp_Agent)**, agente de WhatsApp para tiendas, con [demo en Vercel](https://whatsapp-agent-olive-gamma.vercel.app/) y la [mascota original del proyecto](https://github.com/Cr1sDEV/Whatsapp_Agent/blob/main/public/mostrador-3d.webp).
 - **[PlanifIA](https://planifia.cl/)** con acceso a [Google Play](https://play.google.com/store/apps/details?id=cl.planifia.app&hl=es_US). El [saludo de Lumi en WebP transparente](assets/3d/lumi-animado.webp) dura cinco segundos y se puede usar sin Three.js.
