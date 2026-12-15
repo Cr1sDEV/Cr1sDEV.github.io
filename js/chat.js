@@ -33,6 +33,9 @@ function linksFor(id) {
     links.push([id === "Whatsapp_Agent" ? "Probar Mostrador" : "Ver demo", project.demoUrl || cfg.getPagesUrl(project.repo)]);
   }
   const name = id === "Whatsapp_Agent" ? "Mostrador" : project.title.split(/[:(—]/)[0].trim();
+  if (project.award) {
+    links.push([name + " en Instagram", project.award.instagram], ["Noticia del liceo", project.award.article]);
+  }
   links.push(["Código · " + name, cfg.getRepoUrl(project.repo)]);
   return links;
 }
@@ -45,7 +48,9 @@ function message(text, sources = [], user = false) {
   box.append(p);
   const links = document.createElement("div");
   links.className = "chat-sources";
-  for (const [name, url] of [...new Set(sources)].flatMap(linksFor)) {
+  const ids = new Set(sources);
+  if (!user && /\beco[- ]?red\b/i.test(text)) ids.add("ecored");
+  for (const [name, url] of [...ids].flatMap(linksFor)) {
     if (!url) continue;
     const link = document.createElement("a");
     link.textContent = name;
@@ -62,7 +67,7 @@ function message(text, sources = [], user = false) {
 }
 
 function localAnswer(question) {
-  const q = question.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const q = question.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\beco[- ]red\b/g, "ecored");
   const project = projects.find(p => q.includes(p.id.toLowerCase().replaceAll("_", " ")));
   let text, sources;
   if (/contact|telefono|correo|email/.test(q)) {
@@ -75,7 +80,8 @@ function localAnswer(question) {
     const id = /planifia estudio/.test(q) ? "PlanifIA" :
       /planifia|lumi/.test(q) ? "PlanifIA_Seller" :
       /mostrador|whatsapp/.test(q) ? "Whatsapp_Agent" : project.id;
-    text = projects.find(p => p.id === id).summary;
+    const selected = projects.find(p => p.id === id);
+    text = [selected.summary, selected.award?.result].filter(Boolean).join(" ");
     sources = [id];
   } else {
     text = document.querySelector(".cv-profile p").textContent.trim();

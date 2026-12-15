@@ -71,18 +71,28 @@ window.PORTFOLIO_PROJECTS = [
     extraRepo: "ecored-docker",
     extraRepoLabel: "Ver versión Docker",
     title: "EcoRed: Monitoreo Ambiental IoT",
+    award: {
+      result: "Primer lugar compartido en «Pensando las Tecnologías del Futuro», Talca, 2025.",
+      instagram: "https://www.instagram.com/p/DRAmIt6geHC/",
+      article: "https://www.liceomanuelmontt.cl/ganadores-en-innovacion-tecnologica-proyecto-eco-red-destaca-en-concurso-regional/",
+    },
+    photo: {
+      src: "assets/ecored-descubre-ciencia.jpg",
+      alt: "Estudiantes con sus diplomas en el escenario de la feria científica",
+      caption: "Feria «Descubre Ciencia» del Liceo Bicentenario Manuel Montt.",
+    },
     subtitle: "Telemetría de sensores en tiempo real vía LoRa y FastAPI.",
     badge: "IoT & Hardware",
     featured: false,
     categories: ["iot", "web"],
     summary:
-      "Plataforma IoT completa de monitoreo ambiental: sensores de temperatura, humedad, gases (MQ2, MQ135, MQ9) y UV transmitidos por ESP32 y Heltec LoRa hacia FastAPI + MySQL.",
+      "Una red de sensores mide temperatura, humedad, gases y radiación UV. El panel web muestra las lecturas en tiempo real.",
     description:
-      "Sistema end-to-end para capturar, validar y visualizar variables ambientales en español. Los nodos sensores con ESP32 envían tramas por LoRa hacia un receptor Heltec V3 adaptado que publica por HTTP/JSON autenticado con X-API-Key hacia el servidor FastAPI conectado a MySQL, con variante lista para contenedores en ecored-docker.",
+      "Los nodos ESP32 envían las mediciones por LoRa a un receptor Heltec V3. El receptor las transmite en formato JSON a una API en FastAPI, que valida los datos y los guarda en MySQL para consultarlos desde el panel web.",
     architecture:
       "Sensores → ESP32 → Heltec LoRa → HTTP/JSON (X-API-Key) → FastAPI → MySQL → Panel Ambiental",
     highlights: [
-      "Integración de múltiples sensores ambientales (T, H, MQ2, MQ135, MQ9 y UV).",
+      "Medición de gases con sensores MQ2, MQ135 y MQ9, además de temperatura, humedad y radiación UV.",
       "Autenticación de estación base por X-API-Key y normalización de fechas UTC.",
       "Despliegue reproducible con Docker y Docker Compose en el repositorio ecored-docker.",
     ],

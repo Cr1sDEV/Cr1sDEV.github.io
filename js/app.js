@@ -3,6 +3,7 @@
 
   const cfg = window.PORTFOLIO_CONFIG;
   const projects = window.PORTFOLIO_PROJECTS || [];
+  const ecoRed = projects.find(project => project.id === "ecored");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const state = {
@@ -345,13 +346,17 @@
   /* ========================================================================
      4. Índice Tipográfico de Proyectos con Acordeón en Línea
      ======================================================================== */
+  function externalLink(url, label) {
+    return `<a class="project-news-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>`;
+  }
+
   function renderProjects() {
     const grid = document.getElementById("projects-grid");
     const empty = document.getElementById("projects-empty");
     const countEl = document.getElementById("projects-count");
     if (!grid) return;
 
-    const query = state.search.trim().toLowerCase();
+    const query = state.search.trim().toLowerCase().replace(/\beco[- ]red\b/g, "ecored");
     const filtered = projects.filter((p) => {
       const matchCat = state.filter === "all" || p.categories.includes(state.filter);
       if (!matchCat) return false;
@@ -361,6 +366,7 @@
         p.subtitle,
         p.summary,
         p.description,
+        p.award?.result,
         p.repo,
         ...(p.stack || []),
       ]
@@ -389,37 +395,43 @@
         const demoUrl = p.demoUrl || (p.hasLiveDemo && cfg ? cfg.getPagesUrl(p.repo) : null);
         const extraRepoUrl = p.extraRepo && cfg ? cfg.getRepoUrl(p.extraRepo) : null;
         const drawerId = `drawer-${p.id}`;
+        const description = escapeHtml(p.description || p.summary);
 
         return `
           <article class="project-row ${isExpanded ? "is-expanded" : ""}" data-project-id="${escapeHtml(p.id)}">
-            <button
-              type="button"
-              class="project-row-trigger"
-              aria-expanded="${isExpanded ? "true" : "false"}"
-              aria-controls="${escapeHtml(drawerId)}"
-            >
+            <div class="project-row-head">
               <div class="project-row-main">
                 <div class="project-row-title-line">
-                  <h3 class="project-row-title">${escapeHtml(p.title)}</h3>
+                  <h3 class="project-row-title">${p.award ? externalLink(p.award.instagram, p.title) : escapeHtml(p.title)}</h3>
                   <span class="project-row-badge">${escapeHtml(p.badge || p.repo)}</span>
                 </div>
                 <p class="project-row-summary">${escapeHtml(p.summary)}</p>
+                ${p.award ? `
+                  <div class="project-award">
+                    <strong>${escapeHtml(p.award.result)}</strong>
+                    ${externalLink(p.award.instagram, "Ver en Instagram")}
+                    ${externalLink(p.award.article, "Noticia del liceo")}
+                  </div>` : ""}
               </div>
 
               <div class="project-row-stack">
                 ${escapeHtml((p.stack || []).slice(0, 4).join(", "))}
               </div>
 
-              <span class="project-row-action">
-                ${isExpanded ? "Ocultar detalle" : "Ver detalle"}
-              </span>
-            </button>
+              <button class="project-row-trigger" type="button" aria-expanded="${isExpanded}"
+                      aria-controls="${escapeHtml(drawerId)}">
+                <span class="project-row-action">${isExpanded ? "Ocultar detalle" : "Ver detalle"}</span>
+                <span class="visually-hidden"> de ${escapeHtml(p.title)}</span>
+              </button>
+            </div>
 
             <div class="project-drawer" id="${escapeHtml(drawerId)}" ${isExpanded ? "" : "inert"}>
               <div class="project-drawer-inner">
                 <div class="project-drawer-content">
                   <div>
-                    <p class="project-drawer-desc">${escapeHtml(p.description || p.summary)}</p>
+                    <p class="project-drawer-desc">${ecoRed?.award && description.includes("EcoRed")
+                      ? description.replaceAll("EcoRed", externalLink(ecoRed.award.instagram, "EcoRed"))
+                      : description}</p>
                     ${
                       p.architecture
                         ? `<p class="project-arch-line">${escapeHtml(p.architecture)}</p>`
@@ -435,6 +447,12 @@
                   </div>
 
                   <div class="project-drawer-meta">
+                    ${p.photo ? `
+                      <figure class="project-photo">
+                        <img src="${escapeHtml(p.photo.src)}" alt="${escapeHtml(p.photo.alt)}"
+                             width="2048" height="1638" loading="lazy" decoding="async">
+                        <figcaption>${escapeHtml(p.photo.caption)}</figcaption>
+                      </figure>` : ""}
                     <p class="project-full-stack">
                       <strong>Tecnologías</strong>
                       ${escapeHtml((p.stack || []).join(", "))}

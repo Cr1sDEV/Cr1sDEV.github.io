@@ -617,7 +617,8 @@ h1 span { color: var(--wine); }
   background-color: var(--canvas-tint);
 }
 
-.project-row-trigger {
+.project-row-head {
+  position: relative;
   width: 100%;
   text-align: left;
   padding: 1.45rem 0.25rem;
@@ -628,10 +629,43 @@ h1 span { color: var(--wine); }
   transition: padding-left 220ms var(--ease-editorial);
 }
 
-.project-row:hover .project-row-trigger,
-.project-row.is-expanded .project-row-trigger {
+.project-row:hover .project-row-head,
+.project-row.is-expanded .project-row-head {
   padding-left: 0.65rem;
 }
+
+.project-row-trigger { padding: 0; justify-self: start; }
+.project-row-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Los enlaces de la fila quedan por encima del área que despliega el detalle. */
+.project-row-head a {
+  position: relative;
+  z-index: 1;
+}
+.project-news-link {
+  color: var(--wine);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: .2em;
+}
+.project-news-link:hover { text-decoration-color: currentColor; }
+.project-news-link .icon { width: .95em; height: .95em; margin-left: .2em; vertical-align: -.1em; }
+.project-award {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin-top: .7rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.project-award strong { flex-basis: 100%; }
+.project-photo { margin: 0; max-width: 26rem; }
+.project-photo img { width: 100%; height: auto; }
+.project-photo figcaption { margin-top: .4rem; font-size: .84rem; color: var(--ink-muted); }
 
 .project-row-main {
   min-width: 0;
@@ -843,6 +877,7 @@ h1 span { color: var(--wine); }
   font-weight: 600;
 }
 .cv-body .cv-tools { margin-top: .35rem; }
+.cv-project-head h4 a { font: inherit; }
 .cv-skills dl, .cv-skills dd { margin: 0; }
 .cv-skills dt { font-weight: 700; }
 .cv-skills dd { color: var(--ink-muted); }
@@ -1056,14 +1091,14 @@ h1 span { color: var(--wine); }
     flex: 1 1 100%;
   }
 
-  .project-row-trigger {
+  .project-row-head {
     grid-template-columns: 1fr;
     gap: 0.45rem;
     padding: 1.25rem 0;
   }
 
-  .project-row:hover .project-row-trigger,
-  .project-row.is-expanded .project-row-trigger {
+  .project-row:hover .project-row-head,
+  .project-row.is-expanded .project-row-head {
     padding-left: 0;
   }
 
