@@ -24,7 +24,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
@@ -349,50 +349,91 @@
     </section>
 
     <!-- PERFIL TÉCNICO Y CURRÍCULUM ABIERTO -->
-    <section class="section section-cv" id="cv">
+    <section class="section section-cv" id="cv" aria-labelledby="cv-name">
       <div class="container">
-        <div class="cv-header">
+        <header class="cv-header">
           <div>
-            <p class="section-label">Currículum técnico</p>
-            <h2 class="section-heading">Capacidades y pila tecnológica</h2>
+            <p class="section-label no-print">Currículum</p>
+            <h2 class="section-heading" id="cv-name" data-bind="fullName">Cristóbal Andrés Soto Valenzuela</h2>
+            <p class="cv-role">Desarrollador full-stack · IA aplicada e IoT</p>
           </div>
-          <button type="button" class="btn-editorial btn-editorial-outline no-print" id="print-cv-btn">
-            Imprimir CV
-          </button>
-        </div>
+          <div class="cv-actions no-print">
+            <a class="btn-editorial btn-editorial-primary" href="output/pdf/CV-Cristobal-Soto.pdf" download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+              Descargar PDF
+            </a>
+            <button type="button" class="btn-editorial btn-editorial-outline" id="print-cv-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg>
+              Imprimir CV
+            </button>
+          </div>
+        </header>
+        <address class="cv-contact">
+          <span data-bind="location">Chile</span>
+          <a data-cv-phone href="tel:+56941298173">+56 9 4129 8173</a>
+          <a data-cv-email href="mailto:cristobalandres.sotovalenzuela@gmail.com">cristobalandres.sotovalenzuela@gmail.com</a>
+          <a data-cv-site href="https://cr1sdev.github.io/">cr1sdev.github.io</a>
+          <a data-bind-href="githubProfile" href="https://github.com/Cr1sDEV">github.com/Cr1sDEV</a>
+        </address>
 
-        <div class="cv-columns">
-          <article class="cv-column">
-            <h3>Inteligencia artificial y automatización</h3>
-            <p>
-              Desarrollo de agentes para WhatsApp con catálogos por tienda, integración de modelos locales con Ollama y creación de skills para agentes de código y Remotion.
-            </p>
-            <p class="cv-stack">WhatsApp Cloud API, Gemini, OpenAI, Ollama, Remotion</p>
-          </article>
+        <div class="cv-body">
+          <div class="cv-profile">
+            <h3>Perfil profesional</h3>
+            <p>Curso la carrera de Analista Programador en INACAP. Desarrollo aplicaciones web y móviles con TypeScript, JavaScript y Python. Publiqué PlanifIA en Google Play y creé Mostrador, un agente de WhatsApp que consulta el inventario de cada tienda antes de responder.</p>
+          </div>
 
-          <article class="cv-column">
-            <h3>Web y aplicaciones multiplataforma</h3>
-            <p>
-              Interfaces en HTML5, CSS3, JavaScript y Vite; empaquetado Android listo para Google Play Store; y aplicaciones serverless sobre GitHub Pages y Firebase.
-            </p>
-            <p class="cv-stack">JavaScript, Vite, Android, Supabase, Firebase</p>
-          </article>
+          <div class="cv-projects">
+            <h3>Proyectos seleccionados</h3>
+            <article>
+              <div class="cv-project-head">
+                <h4>PlanifIA <span>Planificación y hábitos</span></h4>
+                <div>
+                  <a data-planifia-web href="https://planifia.cl/">planifia.cl</a>
+                  <a data-play-store href="https://play.google.com/store/apps/details?id=cl.planifia.app&amp;hl=es_US">Google Play</a>
+                </div>
+              </div>
+              <p>Desarrollé una interfaz común para Android, web y escritorio. Usé Supabase para autenticar usuarios y sincronizar hábitos en tiempo real. Integré a Lumi, un asistente que convierte las metas del usuario en tareas diarias.</p>
+              <p class="cv-tools">JavaScript, Vite, Android, Supabase, Ollama</p>
+            </article>
+            <article>
+              <div class="cv-project-head">
+                <h4>Mostrador <span>Agente de ventas por WhatsApp</span></h4>
+                <div>
+                  <a data-agent-demo href="https://whatsapp-agent-olive-gamma.vercel.app/">Demo</a>
+                  <a data-bind-repo="Whatsapp_Agent" href="https://github.com/Cr1sDEV/Whatsapp_Agent">Código</a>
+                </div>
+              </div>
+              <p>Conecté WhatsApp Cloud API al catálogo de cada tienda para responder consultas sobre precios, tallas y existencias. Implementé la verificación de firmas de Meta, el control de mensajes duplicados y un simulador para probar el agente sin vincular un número.</p>
+              <p class="cv-tools">TypeScript, Next.js, Firestore, Prisma, Gemini, OpenAI</p>
+            </article>
+            <article>
+              <div class="cv-project-head">
+                <h4>EcoRed <span>Monitoreo ambiental</span></h4>
+                <div>
+                  <a data-bind-repo="ecored" href="https://github.com/Cr1sDEV/ecored">Código</a>
+                  <a data-bind-repo="ecored-docker" href="https://github.com/Cr1sDEV/ecored-docker">Docker</a>
+                </div>
+              </div>
+              <p>Programé nodos ESP32 para enviar lecturas de temperatura, humedad, gases y radiación UV por LoRa. Desarrollé una API que valida las mediciones y las guarda en MySQL para consultarlas desde un panel web. Preparé el despliegue con Docker Compose.</p>
+              <p class="cv-tools">C++, ESP32, LoRa, Python, FastAPI, MySQL, Docker</p>
+            </article>
+          </div>
 
-          <article class="cv-column">
-            <h3>Backend, APIs y escritorio</h3>
-            <p>
-              Servicios REST en Python con FastAPI, modelado relacional en MySQL y MariaDB, aplicaciones de escritorio en Flet y validación con pruebas unitarias unittest.
-            </p>
-            <p class="cv-stack">Python, FastAPI, MySQL, Flet, Docker</p>
-          </article>
+          <div class="cv-education">
+            <h3>Formación</h3>
+            <p><strong>Analista Programador</strong> <span>INACAP · En curso</span></p>
+            <p><strong>Título técnico en Programación</strong> <span>Educación media técnico-profesional</span></p>
+          </div>
 
-          <article class="cv-column">
-            <h3>IoT, redes y sistemas distribuidos</h3>
-            <p>
-              Telemetría ambiental desde sensores físicos con Arduino y ESP32 por enlaces Heltec LoRa hacia APIs autenticadas, además de diseño cloud de alta disponibilidad.
-            </p>
-            <p class="cv-stack">C++, Arduino, ESP32, LoRa, Arquitectura Cloud</p>
-          </article>
+          <div class="cv-skills">
+            <h3>Competencias técnicas</h3>
+            <dl>
+              <div><dt>Lenguajes</dt><dd>TypeScript, JavaScript, Python, C++, SQL</dd></div>
+              <div><dt>Web y aplicaciones</dt><dd>Next.js, HTML, CSS, Vite, Android, Flet</dd></div>
+              <div><dt>Backend y datos</dt><dd>FastAPI, APIs REST, MySQL, Supabase, Firebase, Docker</dd></div>
+              <div><dt>IA e integraciones</dt><dd>OpenAI, Gemini, Ollama, WhatsApp Cloud API</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
@@ -497,6 +538,6 @@
 
   <script src="js/config.js?v=4"></script>
   <script src="js/projects.js?v=2"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

@@ -10,7 +10,11 @@ Portafolio profesional y currículum interactivo en HTML5, CSS3 y JavaScript pur
 - **[Mostrador](https://github.com/Cr1sDEV/Whatsapp_Agent)**, agente de WhatsApp para tiendas, con [demo en Vercel](https://whatsapp-agent-olive-gamma.vercel.app/) y la [mascota original del proyecto](https://github.com/Cr1sDEV/Whatsapp_Agent/blob/main/public/mostrador-3d.webp).
 - **[PlanifIA](https://planifia.cl/)** con acceso a [Google Play](https://play.google.com/store/apps/details?id=cl.planifia.app&hl=es_US). El [saludo de Lumi en WebP transparente](assets/3d/lumi-animado.webp) dura cinco segundos y se puede usar sin Three.js.
 - **Catálogo de 14 proyectos** con filtros por categoría, búsqueda y detalles desplegables. En [js/projects.js](js/projects.js), `demoUrl` permite enlazar una demo externa y `hasLiveDemo` conserva la ruta de GitHub Pages.
-- **Perfil técnico y CV imprimible**: diseño limpio preparado para guardar o imprimir como PDF directamente desde el navegador.
+- **[Currículum en PDF](output/pdf/CV-Cristobal-Soto.pdf)** de una página. Al imprimir desde el navegador solo se muestra la sección de CV, independientemente de los filtros del catálogo.
+
+## Actualizar el CV
+
+Edita la sección `#cv` en [index.html](index.html) y los datos de contacto en [js/config.js](js/config.js). Para mantener la descarga al día, pulsa **Imprimir CV**, elige **Guardar como PDF** en A4 al 100 % sin encabezados ni pies de página y reemplaza `output/pdf/CV-Cristobal-Soto.pdf` antes de publicar.
 
 ## Personalización rápida
 

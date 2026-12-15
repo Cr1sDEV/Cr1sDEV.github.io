@@ -30,6 +30,21 @@
     });
 
     const profileUrl = cfg.getGithubProfileUrl();
+    document.querySelector('[data-bind="fullName"]').textContent = cfg.fullName || cfg.name;
+    document.querySelector('[data-bind="location"]').textContent = cfg.location || "";
+    const cvSite = document.querySelector("[data-cv-site]");
+    cvSite.href = new URL("/", cfg.getPagesUrl("")).href;
+    cvSite.textContent = cvSite.hostname;
+    document.querySelector('.cv-contact [data-bind-href="githubProfile"]').textContent = "github.com/" + cfg.githubUsername;
+    for (const [selector, value, href] of [
+      ["[data-cv-email]", cfg.email, "mailto:" + cfg.email],
+      ["[data-cv-phone]", cfg.phone, cfg.getPhoneHref()],
+    ]) {
+      const link = document.querySelector(selector);
+      link.hidden = !value || !href;
+      link.textContent = value || "";
+      link.href = href;
+    }
     document.querySelectorAll('[data-bind-href="githubProfile"]').forEach((el) => {
       el.setAttribute("href", profileUrl);
     });
@@ -57,7 +72,11 @@
     }
 
     const agentDemo = projects.find((p) => p.id === "Whatsapp_Agent")?.demoUrl;
-    if (agentDemo) document.getElementById("agent-demo").href = agentDemo;
+    if (agentDemo) {
+      document.querySelectorAll("#agent-demo, [data-agent-demo]").forEach((link) => {
+        link.href = agentDemo;
+      });
+    }
 
     const planifiaUrl = projects.find((p) => p.id === "PlanifIA_Seller")?.demoUrl;
     document.querySelectorAll("[data-planifia-web]").forEach((link) => {
@@ -580,9 +599,12 @@
       }
     });
 
-    document.getElementById("print-cv-btn")?.addEventListener("click", () => {
-      window.print();
+    const pageTitle = document.title;
+    window.addEventListener("beforeprint", () => {
+      document.title = "CV - " + document.getElementById("cv-name").textContent;
     });
+    window.addEventListener("afterprint", () => { document.title = pageTitle; });
+    document.getElementById("print-cv-btn")?.addEventListener("click", () => window.print());
   }
 
   /* ========================================================================
