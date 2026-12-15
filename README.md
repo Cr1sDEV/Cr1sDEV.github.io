@@ -12,6 +12,21 @@ Portafolio profesional y currículum interactivo en HTML5, CSS3 y JavaScript pur
 - **Catálogo de 14 proyectos** con filtros por categoría, búsqueda y detalles desplegables. En [js/projects.js](js/projects.js), `demoUrl` permite enlazar una demo externa y `hasLiveDemo` conserva la ruta de GitHub Pages.
 - **[Currículum en PDF](output/pdf/CV-Cristobal-Soto.pdf)** de una página. Al imprimir desde el navegador solo se muestra la sección de CV, independientemente de los filtros del catálogo.
 
+## Asistente del portafolio
+
+El chat carga Firebase AI Logic y App Check al enviar la primera pregunta. Usa Gemini con la plantilla de servidor `portafolio` del proyecto `portafolio0`. El navegador solo incluye la configuración pública de Firebase y la clave de sitio de reCAPTCHA Enterprise. No agregues claves de Gemini a GitHub Pages.
+
+La interfaz envía la pregunta y un resumen de los dos últimos intercambios. El historial se conserva en memoria hasta borrar la conversación o recargar la página. Los enlaces se construyen con los datos del catálogo. Si la consulta falla, se identifica la respuesta local.
+
+Al cambiar el perfil, la formación o los proyectos, regenera y publica la plantilla con Node.js y la CLI de Firebase desde la raíz del repositorio.
+
+```powershell
+node scripts/portfolio-context.mjs
+npx firebase-tools@15.40.0 deploy --only ailogic:templates --project portafolio0
+```
+
+El script combina el texto de la sección imprimible de [index.html](index.html) con [js/config.js](js/config.js) y [js/projects.js](js/projects.js). Para la vista local se necesita un token temporal de depuración de App Check si se quiere consultar Gemini. El dominio de producción usa reCAPTCHA Enterprise.
+
 ## Actualizar el CV
 
 Edita la sección `#cv` en [index.html](index.html) y los datos de contacto en [js/config.js](js/config.js). Para mantener la descarga al día, pulsa **Imprimir CV**, elige **Guardar como PDF** en A4 al 100 % sin encabezados ni pies de página y reemplaza `output/pdf/CV-Cristobal-Soto.pdf` antes de publicar.

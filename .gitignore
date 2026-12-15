@@ -1,0 +1,6 @@
+.env
+.env.*
+.firebase/
+firebase-debug*.log
+prompts/portafolio.prompt
+node_modules/
