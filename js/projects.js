@@ -73,13 +73,7 @@ window.PORTFOLIO_PROJECTS = [
     title: "EcoRed: Monitoreo Ambiental IoT",
     award: {
       result: "Primer lugar compartido en «Pensando las Tecnologías del Futuro», Talca, 2025.",
-      instagram: "https://www.instagram.com/p/DRAmIt6geHC/",
       article: "https://www.liceomanuelmontt.cl/ganadores-en-innovacion-tecnologica-proyecto-eco-red-destaca-en-concurso-regional/",
-    },
-    photo: {
-      src: "assets/ecored-descubre-ciencia.jpg",
-      alt: "Estudiantes con sus diplomas en el escenario de la feria científica",
-      caption: "Feria «Descubre Ciencia» del Liceo Bicentenario Manuel Montt.",
     },
     subtitle: "Telemetría de sensores en tiempo real vía LoRa y FastAPI.",
     badge: "IoT & Hardware",

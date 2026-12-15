@@ -402,14 +402,13 @@
             <div class="project-row-head">
               <div class="project-row-main">
                 <div class="project-row-title-line">
-                  <h3 class="project-row-title">${p.award ? externalLink(p.award.instagram, p.title) : escapeHtml(p.title)}</h3>
+                  <h3 class="project-row-title">${escapeHtml(p.title)}</h3>
                   <span class="project-row-badge">${escapeHtml(p.badge || p.repo)}</span>
                 </div>
                 <p class="project-row-summary">${escapeHtml(p.summary)}</p>
                 ${p.award ? `
                   <div class="project-award">
                     <strong>${escapeHtml(p.award.result)}</strong>
-                    ${externalLink(p.award.instagram, "Ver en Instagram")}
                     ${externalLink(p.award.article, "Noticia del liceo")}
                   </div>` : ""}
               </div>
@@ -430,7 +429,7 @@
                 <div class="project-drawer-content">
                   <div>
                     <p class="project-drawer-desc">${ecoRed?.award && description.includes("EcoRed")
-                      ? description.replaceAll("EcoRed", externalLink(ecoRed.award.instagram, "EcoRed"))
+                      ? description.replaceAll("EcoRed", externalLink(ecoRed.award.article, "EcoRed"))
                       : description}</p>
                     ${
                       p.architecture
@@ -447,12 +446,6 @@
                   </div>
 
                   <div class="project-drawer-meta">
-                    ${p.photo ? `
-                      <figure class="project-photo">
-                        <img src="${escapeHtml(p.photo.src)}" alt="${escapeHtml(p.photo.alt)}"
-                             width="2048" height="1638" loading="lazy" decoding="async">
-                        <figcaption>${escapeHtml(p.photo.caption)}</figcaption>
-                      </figure>` : ""}
                     <p class="project-full-stack">
                       <strong>Tecnologías</strong>
                       ${escapeHtml((p.stack || []).join(", "))}

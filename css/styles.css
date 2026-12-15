@@ -663,9 +663,6 @@ h1 span { color: var(--wine); }
   font-weight: 600;
 }
 .project-award strong { flex-basis: 100%; }
-.project-photo { margin: 0; max-width: 26rem; }
-.project-photo img { width: 100%; height: auto; }
-.project-photo figcaption { margin-top: .4rem; font-size: .84rem; color: var(--ink-muted); }
 
 .project-row-main {
   min-width: 0;
@@ -877,7 +874,6 @@ h1 span { color: var(--wine); }
   font-weight: 600;
 }
 .cv-body .cv-tools { margin-top: .35rem; }
-.cv-project-head h4 a { font: inherit; }
 .cv-skills dl, .cv-skills dd { margin: 0; }
 .cv-skills dt { font-weight: 700; }
 .cv-skills dd { color: var(--ink-muted); }
@@ -1218,7 +1214,7 @@ h1 span { color: var(--wine); }
     color: #49494b;
   }
   .cv-education p { display: flex; gap: 10pt; align-items: baseline; }
-  .cv-education strong { flex: 0 0 180pt; }
+  .cv-education strong { flex: 0 0 222pt; }
   .cv-education p + p { margin-top: 3pt; }
   .cv-skills dl > div { display: flex; }
   .cv-skills dl > div + div { margin-top: 3pt; }

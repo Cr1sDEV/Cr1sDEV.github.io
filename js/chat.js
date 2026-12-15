@@ -34,7 +34,7 @@ function linksFor(id) {
   }
   const name = id === "Whatsapp_Agent" ? "Mostrador" : project.title.split(/[:(—]/)[0].trim();
   if (project.award) {
-    links.push([name + " en Instagram", project.award.instagram], ["Noticia del liceo", project.award.article]);
+    links.push(["Noticia del liceo", project.award.article]);
   }
   links.push(["Código · " + name, cfg.getRepoUrl(project.repo)]);
   return links;
