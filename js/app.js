@@ -132,77 +132,128 @@
   /* ========================================================================
      3. Escenas independientes con pausa y alternativa estática.
      ======================================================================== */
-  function initAnimation(stage, canvas, label, loadScene) {
-    const poster = canvas.previousElementSibling;
+  // La banda superior del vídeo es la versión ilustrada. La inferior es
+  // la realista. Ambas comparten reloj, incluso durante una pausa o un salto.
+  function drawVideoSplit(video, frame, split) {
+    if (video.readyState < 2) return;
+    const ctx = frame.getContext("2d");
+    const { width, height } = frame;
+    const cut = Math.round(width * split);
+    ctx.clearRect(0, 0, width, height);
+    if (cut > 0) ctx.drawImage(video, 0, 0, cut, height, 0, 0, cut, height);
+    if (cut < width) {
+      ctx.drawImage(video, cut, height, width - cut, height, cut, 0, width - cut, height);
+    }
+  }
+
+  function initAnimation(stage, label, loadScene) {
+    const poster = stage.querySelector(".poster");
+    const canvas = stage.querySelector("canvas:not(.video-frame)");
+    const video = stage.querySelector("video");
+    const frame = stage.querySelector(".video-frame");
     const toggle = stage.querySelector(".motion-toggle");
-    const target = { x: 0, y: 0 };
-    let x = 0, y = 0, elapsed = 0, last = 0, frame = 0;
-    let visible = false, paused = false, loading = false, failed = false;
-    let draw;
+    const target = { x: 0, y: 0, split: 0.5 };
+    let visible = false, paused = reducedMotion.matches, started = false;
+    let loading = false, useVideo = !loadScene, draw;
+    let x = 0, y = 0, time = 0, last = 0, raf = 0;
+
+    function updateControl() {
+      const action = paused ? (started ? "Reanudar" : "Animar 3D") : "Pausar";
+      const description = action + " · " + label;
+      toggle.hidden = false;
+      toggle.title = description;
+      toggle.setAttribute("aria-label", description);
+      toggle.toggleAttribute("data-start", paused && !started);
+      toggle.querySelector("use").setAttribute("href", paused ? "#play" : "#pause");
+    }
 
     function stop() {
-      cancelAnimationFrame(frame);
-      frame = last = 0;
+      cancelAnimationFrame(raf);
+      raf = last = 0;
+      video.pause();
     }
 
-    function showPoster() {
-      stop();
-      canvas.hidden = true;
-      poster.hidden = false;
-      toggle.hidden = true;
-    }
-
-    function fallback() {
-      failed = true;
-      showPoster();
+    function showVideoFrame() {
+      if (frame) drawVideoSplit(video, frame, target.split);
+      if (!poster.hidden) {
+        (frame || video).hidden = false;
+        poster.hidden = true;
+      }
     }
 
     function render(now) {
-      // Hasta 30 fotogramas por segundo, sin saltos al volver a la pestaña.
-      frame = requestAnimationFrame(render);
+      raf = requestAnimationFrame(render);
       if (last && now - last < 32) return;
-      elapsed += last ? Math.min(now - last, 100) / 1000 : 0;
+      time += last ? Math.min(now - last, 100) / 1000 : 0;
       last = now;
+      if (useVideo) {
+        if (video.readyState >= 2) showVideoFrame();
+        return;
+      }
       x += (target.x - x) * 0.24;
       y += (target.y - y) * 0.24;
-      if (canvas.hidden) canvas.hidden = false;
       try {
-        draw(x, y, elapsed);
+        if (canvas.hidden) canvas.hidden = false;
+        draw(x, y, time, target.split);
         if (!poster.hidden) poster.hidden = true;
-        if (toggle.hidden) toggle.hidden = false;
+        started = true;
       } catch {
-        fallback();
+        switchToVideo();
       }
     }
 
-    async function sync() {
-      if (failed || reducedMotion.matches) return showPoster();
-      if (!visible || document.hidden) return stop();
-      toggle.hidden = !draw;
-      if (paused || loading || frame) return;
-      if (draw) {
-        frame = requestAnimationFrame(render);
-        return;
-      }
-      loading = true;
-      try {
-        if (!canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" })) {
-          return fallback();
-        }
-        draw = await loadScene(canvas);
-      } catch {
-        fallback();
-      } finally {
-        loading = false;
-      }
+    function switchToVideo() {
+      if (useVideo) return;
+      stop();
+      useVideo = true;
+      canvas.hidden = true;
+      poster.hidden = false;
       sync();
     }
 
+    function sync() {
+      updateControl();
+      if (!visible || paused || document.hidden) return stop();
+      if (useVideo) {
+        if (!video.src) video.src = video.dataset.src;
+        video.play().catch((error) => {
+          if (error.name === "AbortError") return;
+          paused = true;
+          if (error.name === "NotSupportedError") {
+            // Reproductores sin VP9 con transparencia.
+            poster.hidden = false;
+            toggle.hidden = true;
+            return;
+          }
+          updateControl();
+        });
+      } else if (draw) {
+        if (!raf) raf = requestAnimationFrame(render);
+      } else if (!loading) {
+        loading = true;
+        try {
+          if (!canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" })) {
+            return switchToVideo();
+          }
+          loadScene(canvas).then((renderScene) => {
+            draw = renderScene;
+            sync();
+          }).catch(switchToVideo);
+        } catch {
+          switchToVideo();
+        }
+      }
+    }
+
+    video.addEventListener("playing", () => {
+      if (paused || !visible || document.hidden) return stop();
+      started = true;
+      showVideoFrame();
+      if (frame && !raf) raf = requestAnimationFrame(render);
+    });
+    canvas?.addEventListener("webglcontextlost", switchToVideo);
     toggle.addEventListener("click", () => {
       paused = !paused;
-      toggle.setAttribute("aria-label", (paused ? "Reanudar" : "Pausar") + " animación de " + label);
-      toggle.querySelector("use").setAttribute("href", paused ? "#play" : "#pause");
-      stop();
       sync();
     });
     function trackPointer(event) {
@@ -216,31 +267,42 @@
     stage.addEventListener("pointerleave", () => {
       target.x = target.y = 0;
     });
-    canvas.addEventListener("webglcontextlost", fallback);
-    reducedMotion.addEventListener("change", sync);
+    reducedMotion.addEventListener("change", () => {
+      paused = reducedMotion.matches;
+      sync();
+    });
     document.addEventListener("visibilitychange", sync);
-    // Descuenta la barra fija y evita dibujar si apenas asoma la escena.
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.intersectionRatio >= 0.1;
       sync();
     }, { rootMargin: "-66px 0px 0px", threshold: 0.1 });
-    observer.observe(canvas.parentElement);
-    return target;
+    observer.observe(poster.parentElement);
+
+    return (split) => {
+      target.split = split;
+      target.x = split * 2 - 1;
+      target.y = 0;
+      if (paused && started) {
+        if (useVideo) showVideoFrame();
+        else draw(x, y, time, split);
+      }
+    };
   }
 
   function initSplitPortrait() {
     const stage = document.getElementById("split-stage");
     const slider = document.getElementById("portrait-split");
-    const target = initAnimation(stage, document.getElementById("scene-canvas"), "portada",
-      async (canvas) => (await import("./scene.js?v=5")).createScene(canvas));
-    initAnimation(document.getElementById("planifia"), document.getElementById("lumi-canvas"), "Lumi",
+    const setSplit = initAnimation(stage, "portada",
+      async (canvas) => (await import("./scene.js?v=6")).createScene(canvas));
+    initAnimation(document.getElementById("mostrador"), "Mostrador");
+    initAnimation(document.getElementById("planifia"), "Lumi",
       async (canvas) => (await import("./lumi.js")).createLumi(canvas));
 
     function updateSplit() {
-      stage.style.setProperty("--split", slider.value + "%");
-      slider.setAttribute("aria-valuetext", slider.value + "% anime, " + (100 - slider.valueAsNumber) + "% fotografía");
-      target.x = slider.valueAsNumber / 50 - 1;
-      target.y = 0;
+      const percent = slider.valueAsNumber;
+      stage.style.setProperty("--split", percent + "%");
+      slider.setAttribute("aria-valuetext", percent + "% anime, " + (100 - percent) + "% fotografía");
+      setSplit(percent / 100);
     }
     slider.addEventListener("input", updateSplit);
     updateSplit();

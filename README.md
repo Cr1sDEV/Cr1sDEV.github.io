@@ -4,8 +4,9 @@ Portafolio profesional y currículum interactivo en HTML5, CSS3 y JavaScript pur
 
 ## Características principales
 
-- **Portada interactiva** con el retrato mitad anime y mitad fotografía. Arrastra el deslizador o usa las flechas para ajustar la división. Inicio muestra la foto y Fin muestra la ilustración.
-- **Animaciones 3D** de la [portada](js/scene.js) y de [Lumi](js/lumi.js) con Three.js. Se activan al entrar en pantalla, responden al puntero y se pueden pausar por separado. Con movimiento reducido o sin WebGL 2 se muestran imágenes estáticas.
+- **Portada interactiva** con el retrato mitad anime y mitad fotografía. El deslizador cambia también el sombreado de los objetos, las órbitas y el fondo. Usa las flechas para ajustar la división, Inicio para ver la foto y Fin para ver la ilustración.
+- **Animaciones 3D** de la [portada](js/scene.js), [Lumi](js/lumi.js) y [Mostrador](assets/3d/mostrador.webm). Cada una se reproduce al entrar en pantalla y tiene su propio botón de pausa. Si el sistema solicita movimiento reducido, usa «Animar 3D» para iniciar la reproducción.
+- La portada y Lumi usan Three.js y responden al puntero. Sin WebGL 2 se reproducen en WebM transparente, como Mostrador. El vídeo de la portada incluye las dos versiones de la escena en cada fotograma para mantener el deslizador sincronizado.
 - **[Mostrador](https://github.com/Cr1sDEV/Whatsapp_Agent)**, agente de WhatsApp para tiendas, con [demo en Vercel](https://whatsapp-agent-olive-gamma.vercel.app/) y la [mascota original del proyecto](https://github.com/Cr1sDEV/Whatsapp_Agent/blob/main/public/mostrador-3d.webp).
 - **[PlanifIA](https://planifia.cl/)** con acceso a [Google Play](https://play.google.com/store/apps/details?id=cl.planifia.app&hl=es_US). El [saludo de Lumi en WebP transparente](assets/3d/lumi-animado.webp) dura cinco segundos y se puede usar sin Three.js.
 - **Catálogo de 14 proyectos** con filtros por categoría, búsqueda y detalles desplegables. En [js/projects.js](js/projects.js), `demoUrl` permite enlazar una demo externa y `hasLiveDemo` conserva la ruta de GitHub Pages.

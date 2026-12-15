@@ -24,7 +24,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
@@ -100,13 +100,18 @@
 
         <div class="split-stage" id="split-stage">
           <div class="scene" aria-hidden="true">
-            <img src="assets/3d/portada.webp?v=5" alt="" width="992" height="832" />
+            <div class="poster">
+              <img class="real-side" src="assets/3d/portada.webp?v=6" alt="" width="992" height="832" />
+              <img class="anime-side" src="assets/3d/portada-anime.webp" alt="" width="992" height="832" />
+            </div>
             <canvas id="scene-canvas" hidden></canvas>
+            <video data-src="assets/3d/portada.webm" loop muted playsinline preload="none" hidden></video>
+            <canvas class="video-frame" width="620" height="520" hidden></canvas>
           </div>
           <div class="portrait-stack" role="img" aria-label="Cristóbal Soto, retrato interactivo con ilustración anime a la izquierda y fotografía a la derecha">
             <img src="assets/portrait/cristobal-formal.png" class="portrait-img portrait-photo"
               alt="" fetchpriority="high" />
-            <img src="assets/portrait/cristobal-anime.png" class="portrait-img portrait-anime"
+            <img src="assets/portrait/cristobal-anime-natural.png" class="portrait-img portrait-anime"
               alt="" fetchpriority="high" />
           </div>
           <label class="split-control no-print">
@@ -154,8 +159,13 @@
                 </a>
               </div>
             </div>
-            <img class="feature-art" src="assets/3d/mostrador.webp" width="1280" height="1080"
-              alt="Asistente de Mostrador con el icono de WhatsApp" />
+            <div class="feature-art robot" role="img" aria-label="Asistente de Mostrador con el icono de WhatsApp">
+              <img class="poster" src="assets/3d/mostrador.webp" width="1280" height="1080" alt="" />
+              <video data-src="assets/3d/mostrador.webm" loop muted playsinline preload="none" hidden></video>
+            </div>
+            <button type="button" class="motion-toggle no-print" hidden aria-label="Pausar animación de Mostrador">
+              <svg class="icon" aria-hidden="true"><use href="#pause"/></svg>
+            </button>
           </article>
           <article class="feature planner" id="planifia">
             <div class="feature-copy">
@@ -189,8 +199,9 @@
               </div>
             </div>
             <div class="feature-art lumi" role="img" aria-label="Lumi, la mascota verde de PlanifIA con una hoja en la cabeza">
-              <img src="assets/3d/lumi.webp" width="512" height="512" alt="" />
+              <img class="poster" src="assets/3d/lumi.webp" width="512" height="512" alt="" />
               <canvas id="lumi-canvas" hidden></canvas>
+              <video data-src="assets/3d/lumi.webm" loop muted playsinline preload="none" hidden></video>
             </div>
             <button type="button" class="motion-toggle no-print" hidden aria-label="Pausar animación de Lumi">
               <svg class="icon" aria-hidden="true"><use href="#pause"/></svg>
@@ -486,6 +497,6 @@
 
   <script src="js/config.js?v=4"></script>
   <script src="js/projects.js?v=2"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
